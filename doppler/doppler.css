@@ -1,0 +1,162 @@
+/* Doppler - website styles. Same navy and International Orange as the app (Shared/Theme.swift). */
+
+:root {
+    --void: #061C2A;
+    --surface: #133142;
+    --surface-alt: #1A3A4C;
+    --blue: #006DA4;
+    --sky: #7CC4EA;
+    --orange: #FF4F00;
+    --orange-soft: rgba(255, 79, 0, 0.18);
+    --ink: #EEF2F7;
+    --ink-2: rgba(238, 242, 247, 0.72);
+    --dim: #9AA1AE;
+    --line: rgba(0, 109, 164, 0.32);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body.doppler {
+    font-family: var(--font);
+    background: var(--void);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.doppler nav { display: none; }
+
+body.doppler .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 16px 48px;
+}
+
+body.doppler a { color: var(--sky); text-decoration: none; }
+body.doppler a:hover { text-decoration: underline; }
+
+.back-link {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Header */
+.doppler-header {
+    text-align: center;
+    padding: 56px 0 32px;
+}
+.doppler-header .icon {
+    width: 112px;
+    height: 112px;
+    border-radius: 25px;
+    display: block;
+    margin: 0 auto 20px;
+}
+.doppler-header h1 {
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin: 0;
+    color: var(--ink);
+}
+.doppler-header .tagline {
+    font-size: 19px;
+    color: var(--ink-2);
+    margin: 8px auto 0;
+    max-width: 30em;
+}
+.doppler-header .meta {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--dim);
+}
+.app-store-btn {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: var(--orange);
+    color: #fff !important;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+.app-store-btn.soon {
+    background: var(--surface-alt);
+    color: var(--ink-2) !important;
+    cursor: default;
+}
+
+/* Content */
+body.doppler h2 {
+    font-size: 22px;
+    font-weight: 750;
+    margin: 40px 0 12px;
+    color: var(--ink);
+}
+body.doppler h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: var(--ink);
+}
+body.doppler p, body.doppler li { color: var(--ink-2); font-size: 16px; }
+body.doppler ul { padding-left: 20px; }
+body.doppler li { margin: 4px 0; }
+body.doppler strong { color: var(--ink); }
+
+.card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin: 12px 0;
+}
+.card p:last-child { margin-bottom: 0; }
+.card.tldr { border-left: 4px solid var(--orange); }
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+.features .card { margin: 0; }
+.pro-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+    color: var(--orange);
+    background: var(--orange-soft);
+    vertical-align: 2px;
+    margin-left: 6px;
+}
+
+.pricing {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+.pricing .card { margin: 0; text-align: center; }
+.pricing .price { font-size: 28px; font-weight: 800; color: var(--ink); }
+.pricing .sub { font-size: 14px; color: var(--dim); }
+
+/* Footer */
+.doppler-footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--dim);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    justify-content: space-between;
+}
+.doppler-footer .links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+@media (max-width: 480px) {
+    .doppler-header { padding-top: 40px; }
+    .doppler-header h1 { font-size: 36px; }
+}
