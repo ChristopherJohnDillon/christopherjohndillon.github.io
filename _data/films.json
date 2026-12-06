@@ -1,5 +1,13 @@
 [
   {
+    "title": "Motor City",
+    "year": 2025,
+    "rating": 3.0,
+    "watched_at": "2026-12-05",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/7/3/6/5/1/73651-motor-city-0-600-0-900-crop.jpg?v=b458c62984",
+    "url": "https://letterboxd.com/chrisdillon/film/motor-city/"
+  },
+  {
     "title": "A Talent for Murder",
     "year": 2026,
     "rating": 1.0,
@@ -30,13 +38,5 @@
     "watched_at": "2026-11-14",
     "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/4/8/5/51485-when-harry-met-sally--0-600-0-900-crop.jpg?v=2f277e2fe7",
     "url": "https://letterboxd.com/chrisdillon/film/when-harry-met-sally/"
-  },
-  {
-    "title": "The Social Network",
-    "year": 2010,
-    "rating": 2.5,
-    "watched_at": "2026-11-13",
-    "poster": "https://a.ltrbxd.com/resized/sm/upload/nw/cm/pa/ai/sGQv3ZMZBDBnl3z42Q0mEQ5uiDe-0-600-0-900-crop.jpg?v=54ee59f7cd",
-    "url": "https://letterboxd.com/chrisdillon/film/the-social-network/"
   }
 ]
