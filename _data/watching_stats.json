@@ -2,12 +2,12 @@
   "per_year": [
     {
       "year": 2026,
-      "count": 80
+      "count": 82
     }
   ],
   "fun": {
-    "total_films": 80,
-    "avg_rating": 3.14,
+    "total_films": 82,
+    "avg_rating": 3.12,
     "highest_rated": {
       "title": "Spider-Man 2",
       "rating": 5.0
@@ -559,6 +559,20 @@
       "rating": 4.5,
       "watched_at": "2026-12-11",
       "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/8/9/0/8/8/1089088-coyote-vs-acme-0-600-0-900-crop.jpg?v=735eb10cc7"
+    },
+    {
+      "title": "Crazy Rich Asians",
+      "year": 2018,
+      "rating": 2.0,
+      "watched_at": "2026-12-12",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/3/8/7/2/3/8/387238-crazy-rich-asians-0-600-0-900-crop.jpg?v=21695f4b1f"
+    },
+    {
+      "title": "Harry Potter and the Chamber of Secrets",
+      "year": 2002,
+      "rating": 2.5,
+      "watched_at": "2026-12-12",
+      "poster": "https://a.ltrbxd.com/resized/sm/upload/rj/yc/zl/ex/g8IQhqYYLERU0UxjVaySP46PFEZ-0-600-0-900-crop.jpg?v=d867145245"
     }
   ]
 }
