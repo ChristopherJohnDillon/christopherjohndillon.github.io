@@ -2,12 +2,12 @@
   "per_year": [
     {
       "year": 2026,
-      "count": 79
+      "count": 80
     }
   ],
   "fun": {
-    "total_films": 79,
-    "avg_rating": 3.12,
+    "total_films": 80,
+    "avg_rating": 3.14,
     "highest_rated": {
       "title": "Spider-Man 2",
       "rating": 5.0
@@ -552,6 +552,13 @@
       "rating": 3.0,
       "watched_at": "2026-12-05",
       "poster": "https://a.ltrbxd.com/resized/film-poster/7/3/6/5/1/73651-motor-city-0-600-0-900-crop.jpg?v=b458c62984"
+    },
+    {
+      "title": "Coyote vs. Acme",
+      "year": 2026,
+      "rating": 4.5,
+      "watched_at": "2026-12-11",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/8/9/0/8/8/1089088-coyote-vs-acme-0-600-0-900-crop.jpg?v=735eb10cc7"
     }
   ]
 }
