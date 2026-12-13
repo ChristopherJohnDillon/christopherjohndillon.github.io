@@ -1,5 +1,13 @@
 [
   {
+    "title": "The Hunger Games",
+    "year": 2012,
+    "rating": 3.0,
+    "watched_at": "2026-12-13",
+    "poster": "https://a.ltrbxd.com/resized/sm/upload/x3/tw/wu/z4/vAkjFEm76Lu5hSevquxPgQ91OtI-0-600-0-900-crop.jpg?v=f4bfaf16df",
+    "url": "https://letterboxd.com/chrisdillon/film/the-hunger-games/"
+  },
+  {
     "title": "Crazy Rich Asians",
     "year": 2018,
     "rating": 2.0,
@@ -30,13 +38,5 @@
     "watched_at": "2026-12-05",
     "poster": "https://a.ltrbxd.com/resized/film-poster/7/3/6/5/1/73651-motor-city-0-600-0-900-crop.jpg?v=b458c62984",
     "url": "https://letterboxd.com/chrisdillon/film/motor-city/"
-  },
-  {
-    "title": "A Talent for Murder",
-    "year": 2026,
-    "rating": 1.0,
-    "watched_at": "2026-11-22",
-    "poster": "https://a.ltrbxd.com/resized/film-poster/9/7/7/6/0/2/977602-a-talent-for-murder-2026-0-600-0-900-crop.jpg?v=43addda2b4",
-    "url": "https://letterboxd.com/chrisdillon/film/a-talent-for-murder-2026/"
   }
 ]
