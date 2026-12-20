@@ -2,12 +2,12 @@
   "per_year": [
     {
       "year": 2026,
-      "count": 83
+      "count": 85
     }
   ],
   "fun": {
-    "total_films": 83,
-    "avg_rating": 3.12,
+    "total_films": 85,
+    "avg_rating": 3.11,
     "highest_rated": {
       "title": "Spider-Man 2",
       "rating": 5.0
@@ -580,6 +580,20 @@
       "rating": 3.0,
       "watched_at": "2026-12-13",
       "poster": "https://a.ltrbxd.com/resized/sm/upload/x3/tw/wu/z4/vAkjFEm76Lu5hSevquxPgQ91OtI-0-600-0-900-crop.jpg?v=f4bfaf16df"
+    },
+    {
+      "title": "Watchmen",
+      "year": 2009,
+      "rating": 3.0,
+      "watched_at": "2026-12-19",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/4/4/0/7/0/44070-watchmen-0-600-0-900-crop.jpg?v=dccd60903f"
+    },
+    {
+      "title": "Watchmen",
+      "year": 2009,
+      "rating": 3.0,
+      "watched_at": "2026-12-19",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/4/4/0/7/0/44070-watchmen-0-600-0-900-crop.jpg?v=dccd60903f"
     }
   ]
 }

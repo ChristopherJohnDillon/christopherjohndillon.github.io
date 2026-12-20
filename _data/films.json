@@ -1,5 +1,21 @@
 [
   {
+    "title": "Watchmen",
+    "year": 2009,
+    "rating": 3.0,
+    "watched_at": "2026-12-19",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/4/0/7/0/44070-watchmen-0-600-0-900-crop.jpg?v=dccd60903f",
+    "url": "https://letterboxd.com/chrisdillon/film/watchmen/1/"
+  },
+  {
+    "title": "Watchmen",
+    "year": 2009,
+    "rating": 3.0,
+    "watched_at": "2026-12-19",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/4/0/7/0/44070-watchmen-0-600-0-900-crop.jpg?v=dccd60903f",
+    "url": "https://letterboxd.com/chrisdillon/film/watchmen/"
+  },
+  {
     "title": "The Hunger Games",
     "year": 2012,
     "rating": 3.0,
@@ -22,21 +38,5 @@
     "watched_at": "2026-12-12",
     "poster": "https://a.ltrbxd.com/resized/sm/upload/rj/yc/zl/ex/g8IQhqYYLERU0UxjVaySP46PFEZ-0-600-0-900-crop.jpg?v=d867145245",
     "url": "https://letterboxd.com/chrisdillon/film/harry-potter-and-the-chamber-of-secrets/"
-  },
-  {
-    "title": "Coyote vs. Acme",
-    "year": 2026,
-    "rating": 4.5,
-    "watched_at": "2026-12-11",
-    "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/8/9/0/8/8/1089088-coyote-vs-acme-0-600-0-900-crop.jpg?v=735eb10cc7",
-    "url": "https://letterboxd.com/chrisdillon/film/coyote-vs-acme/"
-  },
-  {
-    "title": "Motor City",
-    "year": 2025,
-    "rating": 3.0,
-    "watched_at": "2026-12-05",
-    "poster": "https://a.ltrbxd.com/resized/film-poster/7/3/6/5/1/73651-motor-city-0-600-0-900-crop.jpg?v=b458c62984",
-    "url": "https://letterboxd.com/chrisdillon/film/motor-city/"
   }
 ]
