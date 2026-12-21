@@ -1,5 +1,13 @@
 [
   {
+    "title": "Casino",
+    "year": 1995,
+    "rating": 4.0,
+    "watched_at": "2026-12-20",
+    "poster": "https://a.ltrbxd.com/resized/sm/upload/6p/om/dp/mc/casino-original-0-600-0-900-crop.jpg?v=4bb9a2596f",
+    "url": "https://letterboxd.com/chrisdillon/film/casino/"
+  },
+  {
     "title": "Watchmen",
     "year": 2009,
     "rating": 3.0,
@@ -30,13 +38,5 @@
     "watched_at": "2026-12-12",
     "poster": "https://a.ltrbxd.com/resized/film-poster/3/8/7/2/3/8/387238-crazy-rich-asians-0-600-0-900-crop.jpg?v=21695f4b1f",
     "url": "https://letterboxd.com/chrisdillon/film/crazy-rich-asians/"
-  },
-  {
-    "title": "Harry Potter and the Chamber of Secrets",
-    "year": 2002,
-    "rating": 2.5,
-    "watched_at": "2026-12-12",
-    "poster": "https://a.ltrbxd.com/resized/sm/upload/rj/yc/zl/ex/g8IQhqYYLERU0UxjVaySP46PFEZ-0-600-0-900-crop.jpg?v=d867145245",
-    "url": "https://letterboxd.com/chrisdillon/film/harry-potter-and-the-chamber-of-secrets/"
   }
 ]
