@@ -1,5 +1,13 @@
 [
   {
+    "title": "The Lord of the Rings: The Two Towers",
+    "year": 2002,
+    "rating": 3.5,
+    "watched_at": "2026-12-21",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/9/2/9/51929-the-lord-of-the-rings-the-two-towers-0-600-0-900-crop.jpg?v=9ef6c09783",
+    "url": "https://letterboxd.com/chrisdillon/film/the-lord-of-the-rings-the-two-towers/"
+  },
+  {
     "title": "Casino",
     "year": 1995,
     "rating": 4.0,
@@ -30,13 +38,5 @@
     "watched_at": "2026-12-13",
     "poster": "https://a.ltrbxd.com/resized/sm/upload/x3/tw/wu/z4/vAkjFEm76Lu5hSevquxPgQ91OtI-0-600-0-900-crop.jpg?v=f4bfaf16df",
     "url": "https://letterboxd.com/chrisdillon/film/the-hunger-games/"
-  },
-  {
-    "title": "Crazy Rich Asians",
-    "year": 2018,
-    "rating": 2.0,
-    "watched_at": "2026-12-12",
-    "poster": "https://a.ltrbxd.com/resized/film-poster/3/8/7/2/3/8/387238-crazy-rich-asians-0-600-0-900-crop.jpg?v=21695f4b1f",
-    "url": "https://letterboxd.com/chrisdillon/film/crazy-rich-asians/"
   }
 ]

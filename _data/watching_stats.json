@@ -2,12 +2,12 @@
   "per_year": [
     {
       "year": 2026,
-      "count": 86
+      "count": 87
     }
   ],
   "fun": {
-    "total_films": 86,
-    "avg_rating": 3.12,
+    "total_films": 87,
+    "avg_rating": 3.13,
     "highest_rated": {
       "title": "Spider-Man 2",
       "rating": 5.0
@@ -601,6 +601,13 @@
       "rating": 4.0,
       "watched_at": "2026-12-20",
       "poster": "https://a.ltrbxd.com/resized/sm/upload/6p/om/dp/mc/casino-original-0-600-0-900-crop.jpg?v=4bb9a2596f"
+    },
+    {
+      "title": "The Lord of the Rings: The Two Towers",
+      "year": 2002,
+      "rating": 3.5,
+      "watched_at": "2026-12-21",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/9/2/9/51929-the-lord-of-the-rings-the-two-towers-0-600-0-900-crop.jpg?v=9ef6c09783"
     }
   ]
 }
