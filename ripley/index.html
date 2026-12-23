@@ -84,7 +84,7 @@ h1{font:400 clamp(44px,9.6vh,84px)/.88 var(--disp);color:var(--deep);margin:0}
 .rm figure{margin:0;background:var(--cream);color:var(--deep);padding:4px 4px 5px;font-size:13px;line-height:1.25;font-weight:700;text-align:center;border-radius:3px}
 .rm i{display:grid;place-items:center;height:min(8.5vh,64px);background:#2a3d74 center/cover;color:var(--cream);font:400 24px/1 var(--disp);margin-bottom:4px}
 .rm button{background:var(--orange);color:var(--deep);border-radius:14px;font:400 22px/1 var(--disp);display:grid;place-content:center;justify-items:center;gap:7px;padding:4px 2px}
-.rm button:disabled{background:#1d3068;color:#8292c4;cursor:default}
+.rm button:not(.won){background:#2a3d74;color:var(--cream)}.rm button.now{box-shadow:inset 0 0 0 3px var(--orange)}
 .rm b{display:flex;gap:1px;height:12px}.rm svg{width:12px;height:12px;fill:rgba(7,17,48,.25)}.rm svg.on{fill:var(--deep)}
 #levels .quiet{align-self:center}
 </style>
@@ -612,7 +612,7 @@ const next=()=>{let i=save.skip||0;while(i<LEVELS.length&&save.lv[i])i++;return 
 const roomDone=r=>FIVE.every(i=>save.lv[r*PER+i]);
 function title(){mode='title';show('title');$('play').textContent=save.lv.some(Boolean)?'Carry on':'Play';
   $('rooms').innerHTML=ROOMS.slice(0,4).map((r,i)=>{const d=roomDone(i);return `<button aria-label="${r.name}, pick a level"><i ${d?`style="background-image:url(${r.photo}.jpg)"`:''}>${d?'':FIVE.filter(j=>save.lv[i*PER+j]).length+'/5'}</i>${r.name.replace('Living room','Living')}</button>`}).join('')}
-function levels(){mode='title';show('levels');$('levels').scrollTop=0;$('grid').innerHTML=ROOMS.map((r,i)=>`<div class="rm"><figure><i ${roomDone(i)&&r.photo?`style="background-image:url(${r.photo}.jpg)"`:''}>${roomDone(i)&&r.photo?'':FIVE.filter(j=>save.lv[i*PER+j]).length+'/5'}</i>${r.name}</figure>${FIVE.map(j=>{const n=i*PER+j,b=save.lv[n],open=n===0||b||save.lv[n-1]||n<=Math.max(save.skip||0,save.open||0);return `<button data-n="${n}" ${open?'':'disabled'} aria-label="Level ${n+1}${b?', '+b.p+' of 3 paws':open?'':', locked'}">${n+1}<b>${open?paws(b?b.p:0):''}</b></button>`}).join('')}</div>`).join('');$('grid').children[Math.floor(next()/PER)].scrollIntoView({block:'center'})}
+function levels(){mode='title';show('levels');$('levels').scrollTop=0;$('grid').innerHTML=ROOMS.map((r,i)=>`<div class="rm"><figure><i ${roomDone(i)&&r.photo?`style="background-image:url(${r.photo}.jpg)"`:''}>${roomDone(i)&&r.photo?'':FIVE.filter(j=>save.lv[i*PER+j]).length+'/5'}</i>${r.name}</figure>${FIVE.map(j=>{const n=i*PER+j,b=save.lv[n];return `<button data-n="${n}" class="${b?'won':n===next()?'now':''}" aria-label="Level ${n+1}${b?', won, '+b.p+' of 3 paws':', not won yet'}">${n+1}<b>${b?paws(b.p):''}</b></button>`}).join('')}</div>`).join('');$('grid').children[Math.floor(next()/PER)].scrollIntoView({block:'center'})}
 $('rooms').onclick=levels;$('back').onclick=title;$('quit').onclick=levels;$('again').onclick=()=>load(lv);
 $('grid').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){wake();load(+b.dataset.n)}};
 $('play').onclick=()=>{wake();SND.meow();load(next())};
