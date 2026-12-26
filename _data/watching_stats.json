@@ -2,11 +2,11 @@
   "per_year": [
     {
       "year": 2026,
-      "count": 87
+      "count": 88
     }
   ],
   "fun": {
-    "total_films": 87,
+    "total_films": 88,
     "avg_rating": 3.13,
     "highest_rated": {
       "title": "Spider-Man 2",
@@ -608,6 +608,13 @@
       "rating": 3.5,
       "watched_at": "2026-12-21",
       "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/9/2/9/51929-the-lord-of-the-rings-the-two-towers-0-600-0-900-crop.jpg?v=9ef6c09783"
+    },
+    {
+      "title": "Love Actually",
+      "year": 2003,
+      "rating": 3.0,
+      "watched_at": "2026-12-25",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/6/0/2/51602-love-actually-0-600-0-900-crop.jpg?v=02e0f1f133"
     }
   ]
 }

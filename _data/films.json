@@ -1,5 +1,13 @@
 [
   {
+    "title": "Love Actually",
+    "year": 2003,
+    "rating": 3.0,
+    "watched_at": "2026-12-25",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/6/0/2/51602-love-actually-0-600-0-900-crop.jpg?v=02e0f1f133",
+    "url": "https://letterboxd.com/chrisdillon/film/love-actually/"
+  },
+  {
     "title": "The Lord of the Rings: The Two Towers",
     "year": 2002,
     "rating": 3.5,
@@ -30,13 +38,5 @@
     "watched_at": "2026-12-19",
     "poster": "https://a.ltrbxd.com/resized/film-poster/4/4/0/7/0/44070-watchmen-0-600-0-900-crop.jpg?v=dccd60903f",
     "url": "https://letterboxd.com/chrisdillon/film/watchmen/"
-  },
-  {
-    "title": "The Hunger Games",
-    "year": 2012,
-    "rating": 3.0,
-    "watched_at": "2026-12-13",
-    "poster": "https://a.ltrbxd.com/resized/sm/upload/x3/tw/wu/z4/vAkjFEm76Lu5hSevquxPgQ91OtI-0-600-0-900-crop.jpg?v=f4bfaf16df",
-    "url": "https://letterboxd.com/chrisdillon/film/the-hunger-games/"
   }
 ]
