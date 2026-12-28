@@ -1,5 +1,13 @@
 [
   {
+    "title": "Normal",
+    "year": 2025,
+    "rating": 4.0,
+    "watched_at": "2026-12-27",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/2/4/9/7/5/1124975-normal-2025-0-600-0-900-crop.jpg?v=2ba947c8d9",
+    "url": "https://letterboxd.com/chrisdillon/film/normal-2025/"
+  },
+  {
     "title": "Love Actually",
     "year": 2003,
     "rating": 3.0,
@@ -30,13 +38,5 @@
     "watched_at": "2026-12-19",
     "poster": "https://a.ltrbxd.com/resized/film-poster/4/4/0/7/0/44070-watchmen-0-600-0-900-crop.jpg?v=dccd60903f",
     "url": "https://letterboxd.com/chrisdillon/film/watchmen/1/"
-  },
-  {
-    "title": "Watchmen",
-    "year": 2009,
-    "rating": 3.0,
-    "watched_at": "2026-12-19",
-    "poster": "https://a.ltrbxd.com/resized/film-poster/4/4/0/7/0/44070-watchmen-0-600-0-900-crop.jpg?v=dccd60903f",
-    "url": "https://letterboxd.com/chrisdillon/film/watchmen/"
   }
 ]

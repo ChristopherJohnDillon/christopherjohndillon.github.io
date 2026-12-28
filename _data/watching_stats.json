@@ -2,12 +2,12 @@
   "per_year": [
     {
       "year": 2026,
-      "count": 88
+      "count": 89
     }
   ],
   "fun": {
-    "total_films": 88,
-    "avg_rating": 3.13,
+    "total_films": 89,
+    "avg_rating": 3.14,
     "highest_rated": {
       "title": "Spider-Man 2",
       "rating": 5.0
@@ -615,6 +615,13 @@
       "rating": 3.0,
       "watched_at": "2026-12-25",
       "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/6/0/2/51602-love-actually-0-600-0-900-crop.jpg?v=02e0f1f133"
+    },
+    {
+      "title": "Normal",
+      "year": 2025,
+      "rating": 4.0,
+      "watched_at": "2026-12-27",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/2/4/9/7/5/1124975-normal-2025-0-600-0-900-crop.jpg?v=2ba947c8d9"
     }
   ]
 }
