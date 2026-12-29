@@ -139,7 +139,8 @@ function wall(x0,z0,x1,z1,ops=[],y0=0,out=0,blinds=0){
       else{seg('frame',a-f,a,0,hi+f,.018);seg('frame',b,b+f,0,hi+f,.018);seg('frame',a,b,hi,hi+f,.018)}
     }p=b}
   grp='cap';box('cap',x0,H,z0,x1,H+.03,z1);grp='base'}
-function door(x,z,base,open,o={}){const L=o.L||.8,g0=grp;grp='door'+doors.length;const g=grpOf(grp);g.position.set(x,o.y||0,z);g.rotation.y=base;
+function door(...a){const k=[OX,OZ,OY];at();try{door0(...a)}finally{at(...k)}}
+function door0(x,z,base,open,o={}){const L=o.L||.8,g0=grp;grp='door'+doors.length;const g=grpOf(grp);g.position.set(x,o.y||0,z);g.rotation.y=base;
   if(o.glz){for(const[a,b,c,d]of[[.004,.012,L-.004,.26],[.004,1.95,L-.004,2.09],[.004,.98,L-.004,1.1],[.004,.26,.1,1.95],[L-.1,.26,L-.004,1.95]])rbox(o.mt||'door',.004,a,b,-.022,c,d,.022);pbox('glass',.1,.26,-.004,L-.1,1.95,.004);for(const e of[1,-1]){pbox('steel',.05,.05,e*.0225-.001,L-.05,.2,e*.0225+.001);cyl('steel',.011,.42,L-.05,1.24,e*.055);for(const y of[1.06,1.42])cyl('steel',.007,.04,L-.05,y,e*.037,PI/2);pbox('steel',L-.082,.99,e*.0225-.001,L-.018,1.09,e*.0225+.001)}grp=g0;doors.push({g,base,open,t:0,far:o.far,cx:x+Math.cos(base)*L/2,cz:z-Math.sin(base)*L/2});return}
   box('door',.004,.012,-.02,L-.008,2.036,.02);for(const s of[1,-1]){rbox('steel',.004,L-.075,.93,s*.024-.004,L-.03,1.11,s*.024+.004);cyl('steel',.009,.05,L-.052,1.04,s*.045,PI/2);rbox('steel',.007,L-.17,1.031,s*.062-.008,L-.042,1.049,s*.062+.008);cyl('dark',.008,.004,L-.052,.97,s*.029,PI/2);pbox('steel',.06,.06,s*.0205-.001,L-.06,.21,s*.0205+.001)}
   for(const y of[.25,1.05,1.8])cyl('steel',.007,.09,.0,y,o.h||.024);
@@ -500,6 +501,9 @@ DEN=40;at(0,RZ-7.9,GL+.6);cyl('dark',.04,2.6,-2.8,.7,15.9);cyl('exred',.42,.03,-
 
 at();grp='base';DEN=62;
 const LM=flush();
+// hospital-side doors borrow the baked light of the matching doors in the hut's entrance hall
+{const near=doors.filter(d=>!d.far&&d.g.position.y<-1),pick=d=>near.find(n=>Math.abs(n.base-d.base)<.01&&(d.g.position.z>18?n.g.position.z>17:Math.abs(n.g.position.x-13.16)<.01))||near.find(n=>Math.abs(n.g.position.x-13.16)<.01);
+ for(const d of doors)if(d.far){const n=pick(d);for(const me of d.g.children){const q=n.g.children.find(c=>c.name===me.name)||(me.name==='wfr'&&n.g.children.find(c=>c.name==='door'));if(q&&q.geometry.attributes.uv1&&q.geometry.attributes.uv1.count===me.geometry.attributes.position.count)me.geometry.setAttribute('uv1',q.geometry.attributes.uv1);else if(me.name!=='glass')console.error('door light not matched',me.name)}}}
 
 return{H,W,EYE,RISE,RAMP_LEN,RZ,R,ROOMS,floorY,G,m,solid,planW,planGl,doors,holes,charts,LM,ALB,EMIT,NOLM};
 }
