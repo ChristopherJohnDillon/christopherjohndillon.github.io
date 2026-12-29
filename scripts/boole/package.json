@@ -1,0 +1,31 @@
+{
+  "name": "boole",
+  "version": "0.1.0",
+  "description": "A pub quiz you host yourself: write questions, run the night, let phones do the marking.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/node.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "site": "node scripts/build-site.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "SETUP_CODE": {
+        "description": "Make up a code of 8 or more characters. You type it once, when you create the admin login. The example value is refused."
+      }
+    }
+  }
+}

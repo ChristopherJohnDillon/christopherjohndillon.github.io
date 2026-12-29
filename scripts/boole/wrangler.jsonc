@@ -1,0 +1,9 @@
+{
+  "name": "boole-quiz",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./web", "run_worker_first": ["/api/*", "/media/*", "/config.js"] },
+  "durable_objects": { "bindings": [{ "name": "QUIZ", "class_name": "Quiz" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Quiz"] }],
+  "observability": { "enabled": true }
+}

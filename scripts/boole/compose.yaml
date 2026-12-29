@@ -1,0 +1,21 @@
+# docker compose up -d              the quiz on port 8080
+# docker compose --profile https up -d    with HTTPS from Caddy. Set DOMAIN in .env first.
+services:
+  quiz:
+    build: .
+    restart: unless-stopped
+    ports: ["8080:8080"]
+    environment:
+      SETUP_CODE: ${SETUP_CODE:-}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+    volumes: ["quiz-data:/data"]
+  caddy:
+    image: caddy:2-alpine
+    profiles: [https]
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${DOMAIN:-localhost} --to quiz:8080
+    volumes: ["caddy-data:/data"]
+volumes:
+  quiz-data:
+  caddy-data:
