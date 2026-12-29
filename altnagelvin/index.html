@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Altnagelvin medical photography</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Walk through the old medical photography department at Altnagelvin, as it was around 2009.">
+<meta property="og:title" content="Medical Photography, Altnagelvin">
+<meta property="og:description" content="Walk through the old medical photography department at Altnagelvin, as it was around 2009.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://christopherdillon.me/altnagelvin/">
+<meta property="og:image" content="https://christopherdillon.me/altnagelvin/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Altnagelvin">
+
+<meta name="claude:search" content="A walkable, realistically lit 3D reconstruction of the temporary hut that housed the medical photography department at Altnagelvin hospital, around 2009. Shows a double front doors, a steep internal corridor beside a courtyard ringed by prefab huts, storage, a main space with workbench and large format printers, an angled computer alcove, an office and a darkroom with sinks, all with aged 1980s finishes. Look from outside, orbit a cutaway, follow a guided walk or move in first person. Also called a virtual tour or dollhouse view.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@450;600;750&display=swap">
+<style>
+:root{color-scheme:dark;--navy:#0a1f44;--deep:#061431;--line:#2b4a80;--ink:#f3f6fc;--soft:#b9c8e4;--org:#ff4f00}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--deep);color:var(--ink);font:450 16px/1.4 Archivo,system-ui,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:600 15px/1 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--navy);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+button:focus-visible,#map:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button[aria-pressed=true],.go{background:var(--org);border-color:var(--org);color:#071026}
+[hidden]{display:none!important}
+#top{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 16px;pointer-events:none}
+#top>*{pointer-events:auto}
+h1{font-size:17px;font-weight:750;line-height:1.1;margin:0 0 3px}
+#where{margin:0;font-size:14px;color:var(--soft)}
+#ttl{background:var(--navy);padding:9px 13px 10px;border-radius:6px}
+.seg{display:flex;flex:none}.seg button{flex:none}.seg button{padding:0 10px;font-size:14px;border-radius:0}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}
+#bot{position:fixed;inset:auto 0 0;padding:0 16px 16px;display:grid;gap:10px;pointer-events:none}
+#rooms,#start{pointer-events:auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+#rooms{margin-right:-16px;padding-right:16px}#rooms button{flex:none}#start{justify-content:center}#start{pointer-events:none}#start .go{pointer-events:auto;min-height:50px;padding:0 22px;font-size:17px}
+#hud{display:flex;justify-content:space-between;align-items:flex-end}
+#joy{width:112px;height:112px;border-radius:50%;background:#0a1f44b8;border:2px solid #ffffff70;position:relative;touch-action:none;pointer-events:auto}
+#knob{position:absolute;left:32px;top:32px;width:44px;height:44px;border-radius:50%;background:var(--org)}
+#keys{font-size:14px;background:var(--navy);padding:8px 12px;border-radius:6px;margin:0}
+#map{width:136px;background:#0a1f44e8;border:1px solid var(--line);border-radius:6px;pointer-events:auto;cursor:pointer;display:block;margin-left:auto}
+#labels button{position:fixed;left:0;top:0;min-height:36px;padding:5px 9px;font-size:13px;line-height:1.2;text-align:center;background:#061431e6;will-change:transform}
+#labels span{display:block;font-weight:450;color:var(--soft)}
+#fade{position:fixed;inset:0;background:var(--deep);opacity:0;pointer-events:none;transition:opacity .18s}
+#msg{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:var(--deep);font-size:18px}
+@media(max-width:385px){h1{font-size:15px}.seg button{padding:0 8px;font-size:13px}#ttl{padding-inline:10px}}
+@media(pointer:coarse){#keys{display:none}}@media(pointer:fine){#joy{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#film{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 52%,rgba(8,6,2,.42) 118%)}
+#bar{width:220px;height:6px;margin:14px auto 0;background:#1b3463;border-radius:3px;overflow:hidden}#bar i{display:block;height:100%;width:4%;background:var(--org)}
+</style></head><body>
+<canvas id="c" aria-label="3D model of the office"></canvas>
+<div id="film"></div>
+<div id="labels"></div>
+<div id="top"><div id="ttl"><h1>Medical Photography</h1><p id="where">Drag to turn, pinch to zoom</p></div>
+<div class="seg"><button id="bX" aria-pressed="false">Outside</button><button id="bO" aria-pressed="true">Cutaway</button><button id="bW" aria-pressed="false">Walk</button></div></div>
+<div id="bot">
+<div id="start"><button class="go" id="tour">Walk me through</button></div>
+<div id="hud" hidden><div><div id="joy" aria-label="Move"><div id="knob"></div></div><p id="keys">WASD or arrows to move, drag to look</p></div>
+<svg id="map" viewBox="-2.7 -3.5 26.8 21.6" role="img" aria-label="Floor plan. Tap to jump."></svg></div>
+<div id="rooms" hidden></div></div>
+<div id="fade"></div><div id="msg"><div>Loading the office<div id="bar"><i></i></div></div></div>
+<script src="three.min.js"></script>
+<script src="model.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),T=window.THREE,PI=Math.PI;
+const fail=t=>{$('msg').hidden=false;$('msg').textContent=t};
+if(!T||!window.buildModel)fail('Part of the model did not load. Check your connection and reload.');
+else try{start()}catch(e){console.error(e);fail('This browser could not start 3D graphics (WebGL).')}
+
+function start(){
+const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true});ren.toneMapping=T.AgXToneMapping;
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(66,1,.04,190);cam.rotation.order='YXZ';
+const mgr=buildModel.mgr=new T.LoadingManager;let ready=false;
+mgr.onProgress=(u,a,b)=>{const i=document.querySelector('#bar i');if(i)i.style.width=Math.round(a/b*100)+'%'};
+mgr.onError=u=>fail('A part of the model did not load ('+u.split('/').pop()+'). Check your connection and reload.');
+const lm=new T.TextureLoader(mgr).load('lightmap.jpg');lm.flipY=false;lm.generateMipmaps=false;lm.minFilter=lm.magFilter=T.LinearFilter;lm.channel=1;lm.colorSpace=T.NoColorSpace;
+const O3=buildModel(T),{RISE,RAMP_LEN,RZ,EYE,R,ROOMS,floorY,G,m,solid,planW,planGl,doors,NOLM}=O3;
+Object.values(G).forEach(g=>sc.add(g));
+
+/* ---------- Baked light: the lightmap stores log2 light, already bounced, shadowed and stained ---------- */
+const EXP={over:7.5,room:7.4,corridor:6.2,dark:6.6,entry:5,hall:4.8,out:.5},outK={value:1},glow={value:1},one={value:1};
+const DEC='vec3 LMd(vec2 u){vec3 c=texture2D(lightMap,u).rgb;return 8.*(exp2(-10.*(1.-c))-exp2(-10.));}\n';
+const bake=(q,k,emi)=>{q.lightMap=lm;q.onBeforeCompile=s=>{s.uniforms.uK=k;s.uniforms.uG=glow;
+  s.fragmentShader=s.fragmentShader.replace('void main() {','uniform float uK;uniform float uG;\n'+DEC+'void main() {')
+  .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance*=uG;')
+  .replace('#include <lights_fragment_maps>',`vec3 LL=LMd(vLightMapUv)*uK;float nl=1.;
+#ifdef USE_NORMALMAP_TANGENTSPACE
+ vec3 Ld=normalize((viewMatrix*vec4(.35,.9,.28,0.)).xyz);if(dot(nonPerturbedNormal,(viewMatrix*vec4(0.,1.,0.,0.)).xyz)<-.5)Ld=normalize((viewMatrix*vec4(.8,-.2,.5,0.)).xyz);
+ nl=clamp(1.+1.25*dot(normal-nonPerturbedNormal,Ld),.25,1.9);
+#endif
+ irradiance+=LL*PI*nl;
+#if defined(USE_ENVMAP)&&defined(RE_IndirectSpecular)
+ float oc=clamp(dot(LL,vec3(.3,.6,.1))/uRef,0.,1.6);radiance+=getIBLRadiance(geometryViewDir,geometryNormal,material.roughness)*oc;
+#endif`).replace('uniform float uK;','uniform float uK;uniform float uRef;');s.uniforms.uRef=uRef};q.customProgramCacheKey=()=>'bk'+(emi?1:0);return q};
+const uRef={value:.12},ecls={};
+for(const n in m)if(!NOLM.includes(n))bake(m[n],one);
+for(const g of['ext','yard','out','roof'])for(const me of G[g].children)if(!NOLM.includes(me.name))me.material=ecls[me.name]??=bake(m[me.name].clone(),outK);
+const sky=new T.Mesh(new T.SphereGeometry(150,24,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{k:outK},vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform float k;varying vec3 d;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ void main(){vec3 v=normalize(d);vec2 p=v.xz/(max(v.y,0.)+.18)*1.1;float f=0.,a=.5;for(int i=0;i<5;i++){f+=a*n(p);p=p*2.03+7.1;a*=.5;}vec3 c=mix(vec3(1.35,1.5,1.72),vec3(2.7,2.65,2.55),smoothstep(.3,.72,f));c=mix(vec3(2.5,2.5,2.45),c,smoothstep(0.,.3,v.y));gl_FragColor=vec4(c*k,1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ }`}));G.out.add(sky);
+
+/* ---------- State ---------- */
+const orb=()=>mode!=='walk';let mode='over',mix=0,dirty=2,tour=null,here='';
+const P={x:15.75,z:19.6,yaw:0,pitch:-.02},CUT={a:.32,p:.98,z:1},EXT={a:-.3,p:.07,z:1},key={},joy={x:0,y:0},navy=new T.Color('#0a1f44');
+const inR=(k,x,z,q=0)=>{const r=R[k];return x>=r[0]-q&&x<=r[2]+q&&z>=r[1]-q&&z<=r[3]+q};
+const roomAt=(x,z)=>Object.keys(R).find(k=>inR(k,x,z,.07))||here;
+const yawTo=(x,z)=>Math.atan2(-(x-P.x),-(z-P.z)),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+const names={lobby:'Entrance',entry:'Foot of the corridor',offices:'Other offices',other:'Other offices',front:'Front doors'};ROOMS.forEach(r=>names[r[0]]=r[1]);
+
+let O=CUT,snap=1;let expo=EXP.over;
+/* ---------- UI ---------- */
+$('rooms').innerHTML=ROOMS.map(r=>`<button data-k="${r[0]}">${r[1]}</button>`).join('');
+const LR=ROOMS.filter(q=>q[2]);
+$('labels').innerHTML=LR.map(r=>`<button data-k="${r[0]}">${r[1]}<span>${r[2]}</span></button>`).join('');
+const labs=[...$('labels').children];
+$('map').innerHTML=Object.keys(R).filter(k=>k!=='front').map(k=>R[k]).map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" fill="#1d5a5c"/>`).join('')
+ +planW.map(r=>`<rect x="${r[0]-.03}" y="${r[1]-.03}" width="${r[2]-r[0]+.06}" height="${r[3]-r[1]+.06}" fill="#f3f6fc"/>`).join('')
+ +planGl.map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" fill="#7fc4ff"/>`).join('')+'<path id="me" d="M0-.75L.5.5L0 .22L-.5.5Z" fill="#ff4f00" stroke="#fff" stroke-width=".1"/>';
+function setMode(k){mode=k;const w=k==='walk',o=k==='over';O=k==='out'?EXT:CUT;for(const[b,n]of[['bX','out'],['bO','over'],['bW','walk']])$(b).setAttribute('aria-pressed',k===n);$('hud').hidden=$('rooms').hidden=!w;$('start').hidden=w;$('labels').hidden=!o;
+ G.ceil.visible=G.out.visible=G.yard.visible=G.roof.visible=!o;G.cap.visible=o;sc.background=navy;snap=1;size();
+ if(!w){tour=null;here='';$('where').textContent=o?'Drag to turn':'Altnagelvin, about 2009'}dirty=3}
+const cut=f=>{$('fade').style.opacity=1;setTimeout(()=>{f();dirty=3;$('fade').style.opacity=0},190)};
+function stand(k){const r=ROOMS.find(q=>q[0]===k);tour=null;cut(()=>{setMode('walk');P.x=r[3];P.z=r[4];P.yaw=yawTo(r[5],r[6]);P.pitch=k==='corridor'?.08:-.12})}
+for(const q of['rooms','labels'])$(q).addEventListener('click',e=>{const b=e.target.closest('button');if(b)stand(b.dataset.k)});
+$('bX').onclick=()=>mode!=='out'&&cut(()=>setMode('out'));$('bO').onclick=()=>mode!=='over'&&cut(()=>setMode('over'));$('bW').onclick=()=>mode!=='walk'&&cut(()=>setMode('walk'));
+$('map').addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform($('map').getScreenCTM().inverse());
+ if(!Object.keys(R).some(k=>inR(k,q.x,q.y)))return;tour=null;cut(()=>{P.x=q.x;P.z=q.y;for(let i=0;i<6;i++)push()})});
+// guided walk: x,z,look x,look z,pause seconds
+const WAY=[[15.75,19.4,15.75,12,1.3],[15.75,16.3,15.75,12,1],[16.95,15.1,25,14.95,1.8],[14.5,15.35,8,15.35,.4],[12.75,15.35,8,15.35,1.3],[12.2,15.4,12,9,.4],[12,14.9,12,8,.7],[12,13.4,12,4,.1],[12,9.4,14.5,7.9,.3],[12,7.6,19,8.9,2.4],[12,6.95,12,4,.3],[12,5.15,12,2,1.8],[10.3,5.1,3,3.4,.2],[8.5,3.9,0,2.8,1.2],[8.5,3.1,10.9,2.88,2],[9.1,.56,12,.5,.5],[10.85,.3,13.6,-1.5,2.4],[11.5,-1.7,15.2,-1.6,2],[10.9,.35,9,.6,.1],[9.0,.75,3,3,.1],[8.5,2.7,7.1,.3,1.4],[5.9,3.6,2.6,.6,1.9],[5.3,4.2,4.9,6,1.4],[3.6,4.3,2,5.7,1.4],[1.2,4.5,-1,5.2,.2],[.75,5.3,-2,5.3,.5],[-1.2,5.4,-.75,2.4,2.8]];
+$('tour').onclick=()=>cut(()=>{setMode('walk');P.x=15.75;P.z=19.6;P.yaw=0;P.pitch=0;tour={i:0,w:0}});
+$('bW').title='Walk around freely';
+
+/* ---------- Input ---------- */
+const pt=new Map,c=$('c');let pinch=0;
+c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);pinch=0});
+c.addEventListener('pointermove',e=>{const q=pt.get(e.pointerId);if(!q)return;const dx=e.clientX-q[0],dy=e.clientY-q[1];q[0]=e.clientX;q[1]=e.clientY;
+ if(orb()){if(pt.size>1){const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)O.z=T.MathUtils.clamp(O.z*pinch/d,.35,1.6);pinch=d}else{O.a-=dx*.006;O.p=T.MathUtils.clamp(O.p+dy*.005,mode==='out'?.03:.3,1.5)}}
+ else{if(Math.abs(dx)+Math.abs(dy)>1)tour=null;P.yaw+=dx*.0052;P.pitch=T.MathUtils.clamp(P.pitch+dy*.0045,-1.2,1.2)}dirty=2});
+for(const n of['pointerup','pointercancel'])c.addEventListener(n,e=>{pt.delete(e.pointerId);pinch=0});
+c.addEventListener('wheel',e=>{e.preventDefault();if(orb()){O.z=T.MathUtils.clamp(O.z*Math.exp(e.deltaY*.001),.35,1.6);dirty=2}},{passive:false});
+const J=$('joy'),K=$('knob'),jm=e=>{const r=J.getBoundingClientRect();let x=(e.clientX-r.left-56)/44,y=(e.clientY-r.top-56)/44;const l=Math.max(1,Math.hypot(x,y));joy.x=x/l;joy.y=y/l;K.style.transform=`translate(${joy.x*34}px,${joy.y*34}px)`};
+J.addEventListener('pointerdown',e=>{J.setPointerCapture(e.pointerId);tour=null;jm(e)});J.addEventListener('pointermove',e=>J.hasPointerCapture(e.pointerId)&&jm(e));
+for(const n of['pointerup','pointercancel'])J.addEventListener(n,()=>{joy.x=joy.y=0;K.style.transform=''});
+const kk={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',KeyD:'r',ArrowLeft:'tl',ArrowRight:'tr'};
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||mode!=='walk'||!kk[e.code])return;e.preventDefault();key[kk[e.code]]=1;tour=null});
+addEventListener('keyup',e=>delete key[kk[e.code]]);addEventListener('blur',()=>{for(const k in key)delete key[k]});
+
+function push(){const r=.2;for(const[a,b,d,e]of solid){const x=T.MathUtils.clamp(P.x,a,d),z=T.MathUtils.clamp(P.z,b,e),dx=P.x-x,dz=P.z-z,l=Math.hypot(dx,dz);
+  if(l>=r)continue;if(l>1e-6){P.x=x+dx/l*r;P.z=z+dz/l*r}else{const o=[P.x-a,d-P.x,P.z-b,e-P.z],k=o.indexOf(Math.min(...o));if(k===0)P.x=a-r;if(k===1)P.x=d+r;if(k===2)P.z=b-r;if(k===3)P.z=e+r}}}
+let dist=20;const size=()=>{const w=innerWidth,h=innerHeight;ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.setSize(w,h,false);cam.aspect=w/h;const t=Math.tan(18*PI/180);dist=mode==='out'?(w<h?27:25):Math.max(13/(t*cam.aspect),13.6/t);cam.fov=mode==='walk'?(w<h?76:64):mode==='out'?(w<h?66:52):36;cam.updateProjectionMatrix();dirty=3};
+addEventListener('resize',size);
+
+/* ---------- Loop ---------- */
+const v=new T.Vector3;let last=0;
+function step(dt){
+ if(mode==='walk'){const ox=P.x,oz=P.z;
+  if(tour){const w=WAY[tour.i],d=Math.hypot(w[0]-P.x,w[1]-P.z),s=Math.min(d,1.25*dt);if(d>.02){P.x+=(w[0]-P.x)/d*s;P.z+=(w[1]-P.z)/d*s}
+    P.yaw+=wrap(yawTo(w[2],w[3])-P.yaw)*(1-Math.exp(-dt*2.4));P.pitch+=((inR('corridor',P.x,P.z)&&P.z>8?.1:P.z>13.3?-.02:-.1)-P.pitch)*(1-Math.exp(-dt*2));
+    if(d<=.03&&(tour.w+=dt)>w[4]){tour.w=0;if(++tour.i>=WAY.length)tour=null}dirty=2}
+  else{let f=(key.f|0)-(key.b|0)-joy.y,s=(key.r|0)-(key.l|0)+joy.x*.8;const t=(key.tl|0)-(key.tr|0);if(t){P.yaw+=t*1.9*dt;dirty=2}
+   if(f||s){const l=Math.max(1,Math.hypot(f,s)),q=1.9*dt/l,S=Math.sin(P.yaw),C=Math.cos(P.yaw);P.x+=(-S*f+C*s)*q;P.z+=(-C*f-S*s)*q;push();push();dirty=2}}
+  if(P.z>17.55)P.x=Math.min(16.9,Math.max(14.6,P.x));P.z=Math.min(P.z,19.8)}
+ for(const d of doors){const want=mode==='over'?.8:mode==='out'?0:+(Math.hypot(P.x-d.cx,P.z-d.cz)<1.45);if(Math.abs(want-d.t)>.002){d.t+=T.MathUtils.clamp(want-d.t,-dt*2.2,dt*2.2);const e=d.t*d.t*(3-2*d.t);d.g.rotation.y=d.base+d.open*e;dirty=2}}
+ // the eye adapts: outside, indoors, darkroom
+ const want=mode==='out'?EXP.out:mode==='over'?EXP.over:inR('dark',P.x,P.z,.05)?EXP.dark:inR('corridor',P.x,P.z,.05)?EXP.corridor:inR('entry',P.x,P.z,.1)?EXP.entry:P.z>17.45?EXP.out*2:inR('hall',P.x,P.z,.1)||inR('offices',P.x,P.z,.1)||inR('other',P.x,P.z,.06)?EXP.hall:EXP.room;
+ if(snap){expo=want;snap=0}else if(Math.abs(Math.log(want/expo))>.004){expo*=Math.exp(Math.log(want/expo)*(1-Math.exp(-dt*3)));dirty=Math.max(dirty,2)}
+ ren.toneMappingExposure=expo;outK.value=mode==='out'?1:EXP.out*(1+1.1*Math.min(1,Math.max(0,Math.log(expo/EXP.out)/2.2)))/expo;glow.value=1/Math.max(expo,3);
+}
+function draw(){
+ if(mode==='walk'){cam.position.set(P.x,floorY(P.z,P.x)+EYE,P.z);cam.rotation.set(P.pitch,P.yaw,0);
+  $('me').setAttribute('transform',`translate(${P.x} ${P.z}) rotate(${-P.yaw*180/PI})`);const r=roomAt(P.x,P.z);if(r!==here){here=r;$('where').textContent=names[r]}}
+ else{const d=dist*O.z,cp=Math.cos(O.p),X=mode==='out';v.set(X?(innerWidth<innerHeight?13.6:10):8.6,X?2.4:-.2,X?10:6.6);cam.position.set(v.x+d*Math.sin(O.a)*cp,v.y+d*Math.sin(O.p),v.z+d*Math.cos(O.a)*cp);cam.lookAt(v);cam.updateMatrixWorld();
+  if(!X)LR.forEach((r,i)=>{v.set(r[7],.9,r[8]).project(cam);const b=labs[i];b.style.transform=`translate(-50%,-50%) translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px)`})}
+ ren.render(sc,cam)}
+function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||.016);last=t;step(dt);if(dirty>0){dirty--;draw()}}
+mgr.onLoad=()=>{if(ready)return;ready=true;
+ // reflections: photograph the room from its middle, once
+ G.cap.visible=false;expo=EXP.room;outK.value=EXP.out*2.1/expo;glow.value=1/expo;const rt=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),cc=new T.CubeCamera(.05,170,rt);cc.position.set(5.2,1.45,3.1);cc.update(ren,sc);
+ const pm=new T.PMREMGenerator(ren);const env=pm.fromCubemap(rt.texture).texture;rt.dispose();sc.environment=env;
+ size();setMode('over');step(.016);draw();$('msg').hidden=true;requestAnimationFrame(loop);dirty=4};
+document.fonts?.ready.then(()=>dirty=2);
+window.__o={P,EXP,uRef,setMode,go:(x,z,a,p=-.05)=>{if(mode!=='walk')setMode('walk');tour=null;P.x=x;P.z=z;P.yaw=a;P.pitch=p;snap=1;dirty=4},redraw:()=>{snap=1;dirty=4}};
+}
+}
+</script></body></html>
