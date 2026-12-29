@@ -42,12 +42,12 @@ export function Run({ id }) {
       ${view.next ? html`<button class="btn main wide" disabled=${busy} onClick=${next}>${view.next}</button>` : html`<button class="btn main wide" onClick=${() => go('/desk')}>Quiz finished. Go to your quizzes</button>`}
     </footer>
     ${qr && html`<${Dialog} title="Get teams in" onClose=${() => setQr(false)}><div class="qr-card"><${QR} text=${url} /><p class="code">${view.code}</p><p>${pretty(url)}</p></div>
-      <div class="row"><button class="btn main" onClick=${() => window.open(`#/screen/${view.code}`, 'boole-screen')}>Open the big screen</button><button class="btn" onClick=${() => navigator.clipboard?.writeText(url).then(() => toast('Link copied'), () => toast(url))}>Copy the link</button></div>
+      <div class="row"><button class="btn main" onClick=${() => window.open(`#/screen/${view.code}`, 'boole-screen')}>Open the big screen</button><button class="btn" onClick=${() => go('/present/' + id)}>Run it from the projector</button><button class="btn" onClick=${() => navigator.clipboard?.writeText(url).then(() => toast('Link copied'), () => toast(url))}>Copy the link</button></div>
       <p class="fine">Put the big screen on the projector or telly, on this device or any other.</p><//>`}
   </main>`;
 }
 
-const STATE = { waiting: 'Not open yet', open: 'Open on phones', closed: 'Closed', done: 'Answers given out' };
+export const STATE = { waiting: 'Not open yet', open: 'Open on phones', closed: 'Closed', done: 'Answers given out' };
 function Sides({ view, act }) {
   return html`<ul class="sides" aria-label="All-night rounds">${view.sides.map((s) => html`<li key=${s.id}><div><strong>${s.title}</strong><span class="fine">${STATE[s.st]}${s.st === 'open' || s.st === 'closed' ? `. ${s.finished} of ${view.teams.length} finished${s.started > s.finished ? `, ${s.started - s.finished} part way` : ''}` : ''}${s.toCheck ? `. ${plural(s.toCheck, 'answer needs', 'answers need')} your eye` : ''}</span></div>
     <${SideClock} side=${s} skew=${view.skew} />
@@ -117,7 +117,7 @@ function Groups({ q, groups, act }) {
 }
 const half = (q) => (q.type === 'list' && q.max > 2 ? q.max - q.max / Math.max(1, q.count) : q.max / 2);
 
-function Decide({ view, act }) {
+export function Decide({ view, act }) {
   const open = view.sheet.questions.map((q) => [q, q.groups.filter((g) => g.st === 'check')]).filter(([, g]) => g.length);
   return html`<div class="marking">${open.map(([q, groups]) => html`<article key=${q.id} class="mark-q"><h3><b class="mat">${q.n}</b><span>${q.text}</span></h3>
     <p class="host-answer">Answer: <b>${q.right}</b>${q.also.length ? `, or ${q.also.join(', ')}` : ''}</p><${Groups} q=${q} groups=${groups} act=${act} /></article>`)}</div>`;

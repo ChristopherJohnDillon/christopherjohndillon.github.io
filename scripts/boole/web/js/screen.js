@@ -6,8 +6,8 @@ import { Table } from './team.js';
 // Shrinks a name until its longest word, and all of its lines, sit inside a round mat.
 const fit = (name) => Math.min(0.15, 1.42 / Math.max(6, ...name.split(/\s+/).map((w) => w.length)), 0.62 / Math.sqrt(Math.max(12, name.length))).toFixed(3);
 
-export function Screen({ code }) {
-  const [view, status] = useGame({ role: 'screen', code }), [info, setInfo] = useState(null), [ready, setReady] = useState(DEMO);
+export function Screen({ code, bar }) {
+  const [view, status] = useGame({ role: 'screen', code }), [info, setInfo] = useState(null), [ready, setReady] = useState(DEMO || !!bar);
   useAwake();
   useEffect(() => { call('info', {}, null).then(setInfo, () => {}); }, []);
   if (!view) return html`<main class="screen"><p class="boot">Warming up…</p></main>`;
@@ -19,6 +19,7 @@ export function Screen({ code }) {
   return html`<main class=${cx('screen', 'at-' + view.phase)}>
     <${Phase} view=${view} url=${url} />
     ${view.phase !== 'lobby' && html`<footer class="screen-foot"><${Mark} size=${22} /><span>${view.title}</span><${OpenNow} view=${view} />${!view.locked && !view.ended && html`<span>Join at ${pretty(url)} with code <b>${view.code}</b></span>`}${status === 'offline' && html`<span class="offline">Reconnecting…</span>`}</footer>`}
+    ${bar}
     ${!ready && html`<button class="btn main start" onClick=${begin}>Go full screen with sound</button>`}
   </main>`;
 }
@@ -36,26 +37,32 @@ const Lobby = ({ view, url }) => html`<div class="stage lobby">
 
 const Intro = ({ view }) => html`<div class="stage centre"><p class="kicker">${view.round.tiebreak ? 'Level at the top' : `Round ${view.n} of ${view.of}`}</p><h1 class="huge">${view.round.title}</h1><p>${view.round.intro || plural(view.round.count, 'question')}</p></div>`;
 
-const Answered = ({ view }) => { const n = view.teams.filter((t) => t.in).length; return view.teams.length ? html`<p class="answered"><b>${n}</b> of ${view.teams.length} in</p>` : null; };
+const Answered = ({ view, short }) => {
+  const n = view.teams.filter((t) => t.in).length;
+  if (!view.teams.length) return null;
+  if (short || view.teams.length > 14) return html`<p class="answered"><b>${n}</b> of ${view.teams.length} in</p>`;
+  // Each team's mat lands face up when its answer does.
+  return html`<ul class="ins" aria-label=${`${n} of ${view.teams.length} teams have answered`}>${view.teams.map((t) => html`<li key=${t.id} class=${t.in ? 'in' : ''} style=${`--fit:${fit(t.name)}`}><span>${t.name}</span></li>`)}</ul>`;
+};
 
 const Question = ({ view }) => {
   const { questions, round } = view;
   if (round.show === 'all') {
-    return html`<div class="stage"><header class="screen-head"><h1>${round.title}</h1><${Answered} view=${view} /><${Timer} view=${view} big /></header>
+    return html`<div class="stage"><header class="screen-head"><h1>${round.title}</h1><${Answered} view=${view} short /><${Timer} view=${view} big /></header>
       <div class="grid" style=${`--cols:${Math.round(Math.sqrt(questions.length * 1.4))}`}>${questions.map((q) => html`<figure key=${q.id}>${q.media?.kind === 'image' ? html`<${Media} media=${q.media} />` : html`<p>${q.text}</p>`}<figcaption><b class="mat">${q.n}</b></figcaption></figure>`)}</div></div>`;
   }
-  const q = questions[0];
-  return html`<div class="stage" key=${q.id}><header class="screen-head"><b class="mat">${q.n}</b><h1 class=${q.text.length > 110 ? 'long' : ''}>${q.text}</h1><${Timer} view=${view} big /></header>
+  const q = questions[0], bare = !q.media && !q.options && !q.items;
+  return html`<div class=${cx('stage', bare && 'bare', bare && q.text.length < 70 && 'short')} key=${q.id}><header class="screen-head"><b class="mat">${q.n}</b><h1 class=${q.text.length > 110 ? 'long' : ''}>${q.text}</h1><${Timer} view=${view} big /></header>
     <div class="screen-body">
       ${q.media && html`<${Media} media=${q.media} clip=${view.clip} />`}
-      ${q.options && html`<ul class="choices">${q.options.map((o, i) => html`<li key=${i}><b>${'ABCDEFGH'[i]}</b>${o}</li>`)}</ul>`}
+      ${q.options && html`<ul class=${cx('choices', !q.media && 'pair')}>${q.options.map((o, i) => html`<li key=${i}><b>${'ABCDEFGH'[i]}</b>${o}</li>`)}</ul>`}
       ${q.items && html`<ul class="choices">${q.items.map((o) => html`<li key=${o}>${o}</li>`)}</ul>`}
       ${q.nearest && html`<p>Nearest answer wins.</p>`}
     </div>
     ${view.shut ? html`<p class="answered"><b>Locked</b></p>` : html`<${Answered} view=${view} />`}</div>`;
 };
 
-const Marking = ({ view }) => html`<div class="stage centre"><h1 class="huge">Phones down</h1><p>${view.round.tiebreak ? 'The tie-break' : view.round.side ? view.round.title : `Round ${view.n}`} is closed. Answers next.</p></div>`;
+const Marking = ({ view }) => html`<div class="stage centre"><h1 class="huge">Time’s up</h1><p>${view.round.tiebreak ? 'The tie-break' : view.round.side ? view.round.title : `Round ${view.n}`} is closed. Answers next.</p></div>`;
 
 // As big as it can be without breaking a word or running off the bottom.
 const size = (q) => {

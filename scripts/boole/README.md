@@ -20,7 +20,7 @@ Named after George Boole, who made a career out of true and false.
 
 **Teams**: scan, pick a name, play. No app or account. Several phones can share a team by PIN. Answers save as they type and catch up after a lost signal.
 
-**Big screen**: open it on any device. Presentation clickers work from the quizmaster's laptop.
+**Projector**: run the night from one laptop plugged into the projector. The room sees the big screen; you drive it from a bar that hides itself and never shows an answer. Presentation clickers and arrow keys work (`P` plays a clip, `F` goes full screen). Or keep the answers on your own phone and put the big screen on something else.
 
 ## Host it
 

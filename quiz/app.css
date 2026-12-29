@@ -186,6 +186,7 @@ input.line:disabled{opacity:.7}
 .choices{flex:1 1 50%;display:grid;gap:calc(var(--u)*1.3);font-size:calc(var(--u)*3.1);font-weight:700;line-height:1.15;align-content:center}
 .choices li{display:flex;gap:.7em;align-items:center}
 .choices b{flex:none;width:1.7em;height:1.7em;border-radius:50%;border:.09em solid var(--mist);display:grid;place-items:center;font-size:.85em}
+.choices.pair{grid-template-columns:1fr 1fr;gap:calc(var(--u)*2.6) calc(var(--u)*3);font-size:calc(var(--u)*3.8)}
 .answered{font-size:calc(var(--u)*2.4);color:var(--mist);align-self:flex-start;padding-left:calc(var(--u)*9)}
 .screen-head .answered{padding:0;align-self:center}
 .answered b{color:#fff;font-weight:850}
@@ -230,6 +231,20 @@ input.line:disabled{opacity:.7}
 .place.hidden .win-mat{background:none;box-shadow:inset 0 0 0 calc(var(--u)*.4) var(--rule);color:var(--mist);animation:none}
 .at-final .board.two{flex:none;font-size:calc(var(--u)*1.8)}
 .at-final .board.two .table{grid-template-columns:repeat(3,1fr)}
+/* Who's in: mats lie face down until the answer lands. */
+.ins{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.9);padding-left:calc(var(--u)*9)}
+.ins li{--s:7.6;width:calc(var(--u)*var(--s));height:calc(var(--u)*var(--s));border-radius:50%;display:grid;place-items:center;text-align:center;padding:calc(var(--u)*var(--s)*.1);font-size:calc(var(--u)*var(--s)*var(--fit,.14));line-height:1.02;font-weight:750;font-stretch:80%;color:var(--mist);box-shadow:inset 0 0 0 calc(var(--u)*.22) var(--rule);transition:background .25s,color .25s}
+.ins li.in{background:var(--orange);color:var(--deep);box-shadow:inset 0 0 0 calc(var(--u)*.38) var(--orange),inset 0 0 0 calc(var(--u)*.52) var(--deep);animation:land .34s cubic-bezier(.2,1.3,.5,1)}
+.ins span{max-width:100%;overflow-wrap:break-word}
+.bare .screen-head{flex:1;align-items:center}.bare .screen-body{flex:none}.bare .screen-body:empty{display:none}
+.bare h1{font-size:calc(var(--u)*5.6)}.bare h1.long{font-size:calc(var(--u)*4)}.bare.short h1{font-size:calc(var(--u)*7)}
+
+/* The quizmaster's bar in projector mode */
+.present.idle,.present.idle *{cursor:none}
+.drive{position:fixed;inset:auto 0 0;z-index:8;display:flex;justify-content:space-between;align-items:center;gap:.6rem 1rem;padding:.6rem max(1rem,calc(var(--u)*3)) calc(.6rem + env(safe-area-inset-bottom));background:var(--deep);border-top:1.5px solid var(--rule);font-size:1rem;transition:translate .25s,opacity .25s}
+.drive.away{translate:0 100%;opacity:0;pointer-events:none}
+.drive .main{min-width:11rem;min-height:52px;font-size:1.1rem}
+
 /* A phone held upright, or a narrow window */
 @media(max-aspect-ratio:1/1){
   .screen{--u:min(1.9vw,1.05vh);height:auto;min-height:100dvh;overflow:visible}
@@ -240,6 +255,11 @@ input.line:disabled{opacity:.7}
   .board.two .table,.at-final .board.two .table{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
   .podium{gap:calc(var(--u)*1.5)}.place{--s:14}.place.p1{--s:19}.place.p3{--s:12}
   .screen-foot{flex-wrap:wrap}
+  .bare.short h1{font-size:calc(var(--u)*5)}.bare h1{font-size:calc(var(--u)*4.4)}
+  .ins{padding-left:0}.choices.pair{grid-template-columns:1fr}
+  .drive{flex-direction:column-reverse;align-items:stretch}.drive .main{flex:1}.drive.away{translate:none;opacity:1;pointer-events:auto}
+  .drive .row:first-child{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.drive .row:first-child .btn{white-space:nowrap}
+  .present .screen{padding-bottom:8.5rem}.present .screen-foot{display:none}
 }
 
 /* ------------------------------------------------------ running the night */
@@ -351,7 +371,7 @@ progress::-webkit-progress-bar{background:var(--raise)}progress::-webkit-progres
 .try-frames iframe{width:100%;height:100%;border:0;display:block}
 @media(min-width:70rem) and (min-height:36rem){
   .try>.tabs button{display:none}
-  .try-frames{display:grid;grid-template-columns:minmax(0,1fr) 25rem;grid-template-rows:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;padding:1rem;background:var(--deep)}
+  .try-frames{display:grid;grid-template-columns:minmax(0,1fr) 25rem;grid-template-rows:minmax(0,1.35fr) minmax(0,1fr);gap:1rem;padding:1rem;background:var(--deep)}
   .try-frames figure{position:static;visibility:visible;display:flex;flex-direction:column;min-height:0;min-width:0}
   .try-frames [data-view=screen]{grid-area:1/1}.try-frames [data-view=host]{grid-area:2/1}.try-frames [data-view=phone]{grid-area:1/2/3/3}
   .try-frames figcaption{display:block;color:var(--mist);font-weight:650;padding-bottom:.4rem}

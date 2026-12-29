@@ -59,7 +59,7 @@ function Quizzes() {
   useEffect(() => { load(); }, []);
   const doing = (p) => p.then(load, oops);
   const fresh = async () => { try { const z = await call('quiz.save', { quiz: { title: 'New quiz', rounds: [{ title: 'Round 1' }] } }); go('/desk/quiz/' + z.id); } catch (e) { oops(e); } };
-  const run = async (z) => { try { const g = await call('game.create', { quiz: z.id }); go('/run/' + g.id); } catch (e) { oops(e); } };
+  const run = async (z) => { try { go('/present/' + (await call('game.create', { quiz: z.id })).id); } catch (e) { oops(e); } };
   const importFile = async (e) => {
     const f = e.target.files[0]; e.target.value = '';
     if (!f) return;
@@ -69,7 +69,7 @@ function Quizzes() {
   const live = nights.filter((n) => !n.ended), done = nights.filter((n) => n.ended);
   return html`
     ${live.length > 0 && html`<section><h1>On now</h1><ul class="cards">${live.map((n) => html`<li key=${n.id} class="card live"><div><h2>${n.title}</h2><p>Code ${n.code}, ${plural(n.teams, 'team')}, started ${day(n.created)}</p></div>
-      <div class="row"><button class="btn main" onClick=${() => go('/run/' + n.id)}>Take the controls</button><button class="quiet" onClick=${() => setAsk({ title: `Delete this night of ${n.title}?`, body: 'Its teams, answers and scores go for good. The quiz itself stays.', action: 'Delete the night', onYes: () => doing(call('game.delete', { id: n.id })) })}>Delete</button></div></li>`)}</ul></section>`}
+      <div class="row"><button class="btn main" onClick=${() => go('/present/' + n.id)}>Projector</button><button class="btn" onClick=${() => go('/run/' + n.id)}>Private controls</button><button class="quiet" onClick=${() => setAsk({ title: `Delete this night of ${n.title}?`, body: 'Its teams, answers and scores go for good. The quiz itself stays.', action: 'Delete the night', onYes: () => doing(call('game.delete', { id: n.id })) })}>Delete</button></div></li>`)}</ul></section>`}
     <section><div class="row between"><h1>Quizzes</h1><div class="row"><button class="btn" onClick=${() => picker.current.click()}>Import</button><button class="btn main" onClick=${fresh}>New quiz</button></div></div>
       <input ref=${picker} type="file" accept=".json,application/json" hidden onChange=${importFile} />
       ${!quizzes.length && html`<div class="empty"><p>No quizzes yet. Start a new one, or load the sample to see how every kind of question works.</p><button class="btn main" onClick=${() => doing(call('quiz.sample'))}>Add the sample quiz</button></div>`}
@@ -120,7 +120,7 @@ function QuizEditor({ id }) {
     const tiebreak = kind === 'tie', side = kind === 'side';
     change({ ...z, rounds: [...z.rounds, { id: 'r' + Math.random().toString(36).slice(2, 10).padEnd(6, '0'), title: tiebreak ? 'Tie-break' : side ? 'Dingbats' : `Round ${z.rounds.filter((r) => !r.tiebreak && !r.side).length + 1}`, intro: '', show: side ? 'all' : 'step', lock: tiebreak ? 'question' : 'round', seconds: tiebreak ? 45 : 0, tiebreak, side, auto: true, questions: [] }] });
   };
-  const run = async () => { await save(); try { const g = await call('game.create', { quiz: id }); go('/run/' + g.id); } catch (e) { oops(e); } };
+  const run = async () => { await save(); try { go('/present/' + (await call('game.create', { quiz: id })).id); } catch (e) { oops(e); } };
   return html`<div class="editor">
     <div class="row between"><button class="quiet" onClick=${() => go('/desk')}>All quizzes</button><span class="fine" aria-live="polite">${state}</span></div>
     <input class="title-in" aria-label="Quiz name" value=${z.title} maxlength="80" onInput=${(e) => change({ ...z, title: e.target.value })} />
