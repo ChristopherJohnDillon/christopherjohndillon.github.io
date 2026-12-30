@@ -16,6 +16,7 @@
 
 
 
+
 <meta name="claude:search" content="A walkable, realistically lit 3D reconstruction of the temporary hut that housed the medical photography department at Altnagelvin hospital, around 2009. Shows a double front doors, a steep internal corridor beside a courtyard ringed by prefab huts, storage, a main space with workbench and large format printers, an angled computer alcove, an office and a darkroom with sinks, all with aged 1980s finishes. Look from outside, orbit a cutaway, follow a guided walk or move in first person. Also called a virtual tour or dollhouse view.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@450;600;750&display=swap">
 <style>
@@ -82,7 +83,7 @@ const O3=buildModel(T),{RISE,RAMP_LEN,RZ,EYE,R,ROOMS,floorY,G,m,solid,planW,plan
 Object.values(G).forEach(g=>sc.add(g));
 
 /* ---------- Baked light: the lightmap stores log2 light, already bounced, shadowed and stained ---------- */
-const EXP={over:7.5,room:7.4,corridor:6.2,dark:6.6,entry:5,hall:4.8,atrium:8.6,out:.5},outK={value:1},glow={value:1},one={value:1};
+const EXP={over:7.5,room:7.4,corridor:6.2,dark:6.6,entry:5,hall:4.8,atrium:9.4,out:.5},outK={value:1},glow={value:1},one={value:1};
 const DEC='vec3 LMd(vec2 u){vec3 c=texture2D(lightMap,u).rgb;return 8.*(exp2(-10.*(1.-c))-exp2(-10.));}\n';
 const bake=(q,k,emi)=>{q.lightMap=lm;q.onBeforeCompile=s=>{s.uniforms.uK=k;s.uniforms.uG=glow;
   s.fragmentShader=s.fragmentShader.replace('void main() {','uniform float uK;uniform float uG;\n'+DEC+'void main() {')
@@ -112,7 +113,7 @@ const P={x:15.75,z:19.6,yaw:0,pitch:-.02},CUT={a:.32,p:.98,z:1},EXT={a:-.3,p:.07
 const inR=(k,x,z,q=0)=>{const r=R[k];return x>=r[0]-q&&x<=r[2]+q&&z>=r[1]-q&&z<=r[3]+q};
 const roomAt=(x,z)=>Object.keys(R).find(k=>inR(k,x,z,.07))||here;
 const yawTo=(x,z)=>Math.atan2(-(x-P.x),-(z-P.z)),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-const names={lobby:'Entrance',entry:'Foot of the corridor',offices:'Other offices',other:'Other offices',link2:'Corridor to the hospital',lifts:'Lifts',fore:'Hospital entrance',front:'Front doors'};ROOMS.forEach(r=>names[r[0]]=r[1]);
+const names={lobby:'Entrance',entry:'Foot of the corridor',offices:'Other offices',other:'Other offices',link2:'Corridor to the hospital',lifts:'Lifts',shop:'Hospital shop',cafe:'Hospital café',wcs:'Toilets',mouth:'Hospital atrium',fore:'Hospital entrance',front:'Front doors'};ROOMS.forEach(r=>names[r[0]]=r[1]);
 
 let O=CUT,snap=1;const envs=[];let expo=EXP.over;
 /* ---------- UI ---------- */
@@ -135,8 +136,8 @@ $('map').addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).
 // guided walk: x,z,look x,look z,pause seconds
 const WAY=[[15.75,19.4,15.75,12,1.3],[15.75,16.3,15.75,12,1],[16.95,15.1,25,14.95,1.8],[14.5,15.35,8,15.35,.4],[12.75,15.35,8,15.35,1.3],[12.2,15.4,12,9,.4],[12,14.9,12,8,.7],[12,13.4,12,4,.1],[12,9.4,14.5,7.9,.3],[12,7.6,19,8.9,2.4],[12,6.95,12,4,.3],[12,5.15,12,2,1.8],[10.3,5.1,3,3.4,.2],[8.5,3.9,0,2.8,1.2],[8.5,3.1,10.9,2.88,2],[9.1,.56,12,.5,.5],[10.85,.3,13.6,-1.5,2.4],[11.5,-1.7,15.2,-1.6,2],[10.9,.35,9,.6,.1],[9.0,.75,3,3,.1],[8.5,2.7,7.1,.3,1.4],[5.9,3.9,.4,2.3,1.9],[5.3,4.2,4.9,6,1.4],[3.7,4.5,2,5.7,1.4],[1.2,4.75,-1,5.2,.2],[.75,5.3,-2,5.3,.5],[-1.2,5.4,-.75,2.4,2.8]];
 const go=(way,x,z,yaw)=>cut(()=>{setMode('walk');P.x=x;P.z=z;P.yaw=yaw;P.pitch=.02;snap=1;tour={way,i:0,w:0}});
-const HOSP=[[55.5,30,63.5,15,2.4],[58.6,22.4,58.45,12,.5],[58.45,17.4,58.2,8,.9],[57.9,15.7,61,15.8,1.3],[57.85,13.15,57.85,8,1.7],[60.4,13.0,69,14,.2],[64.6,14.5,67,11.5,1.5],[65.6,14.9,72.5,18.8,2],[61.6,13.0,56,13.4,.1],[57.4,14.8,50,15.87,.3],[55.7,15.87,40,15.87,.3],[50,15.87,30,15.87,0],[37.8,15.87,25,15.8,.2],[33,15.87,20,15.4,0],[20,15.0,12,15,.2],[16.6,15.15,13,15.35,.3]];
-$('tour').onclick=()=>go(WAY,15.75,19.6,0);$('tour2').onclick=()=>go([...HOSP,...WAY.slice(WAY.findIndex(w=>w[0]===14.5))],54.6,31,-.45);
+const HOSP=[[83,18.6,72,11,2.2],[76.4,15.2,66,14.9,.4],[71.0,14.95,64,14.2,.5],[68.3,14.7,62,13.6,.5],[65.8,13.7,61.6,13.6,1.3],[65.9,8.4,70,7.4,.4],[68.1,7.1,70,4.9,2],[66.2,7.0,66.4,0,.1],[66.4,4.1,72,1.2,.3],[67.4,1.9,72,1.6,1.8],[65.6,3.4,62.2,1.5,.2],[62.15,3.4,62.15,-2,.3],[62.15,-.2,62.15,-2.6,1.2],[62.2,3.6,63,9,.1],[64.7,7.2,64.8,16,.1],[64.4,15.9,62,18.9,1],[60,16.8,50,15.87,.2],[55.7,15.87,40,15.87,.2],[50,15.87,30,15.87,0],[37.8,15.87,25,15.8,.2],[33,15.87,20,15.4,0],[20,15.0,12,15,.2],[16.6,15.15,13,15.35,.3]];
+$('tour').onclick=()=>go(WAY,15.75,19.6,0);$('tour2').onclick=()=>go([...HOSP,...WAY.slice(WAY.findIndex(w=>w[0]===14.5))],84.2,20.5,.92);
 $('bW').title='Walk around freely';
 
 /* ---------- Input ---------- */
@@ -164,20 +165,20 @@ const v=new T.Vector3;let last=0;
 function step(dt){
  if(mode==='walk'){const ox=P.x,oz=P.z;
   if(tour){const w=tour.way[tour.i],d=Math.hypot(w[0]-P.x,w[1]-P.z),s=Math.min(d,(P.x>19&&P.x<54?2.3:1.25)*dt);if(d>.02){P.x+=(w[0]-P.x)/d*s;P.z+=(w[1]-P.z)/d*s}
-    P.yaw+=wrap(yawTo(w[2],w[3])-P.yaw)*(1-Math.exp(-dt*2.4));P.pitch+=((inR('corridor',P.x,P.z)&&P.z>8?.1:P.z>19&&P.x>45?.1:P.x>54.6?.02:P.z>13.3?-.02:-.1)-P.pitch)*(1-Math.exp(-dt*2));
+    P.yaw+=wrap(yawTo(w[2],w[3])-P.yaw)*(1-Math.exp(-dt*2.4));P.pitch+=((inR('corridor',P.x,P.z)&&P.z>8?.1:P.x>72.2?.08:P.x>54.6?.02:P.z>13.3?-.02:-.1)-P.pitch)*(1-Math.exp(-dt*2));
     if(d<=.03&&(tour.w+=dt)>w[4]){tour.w=0;if(++tour.i>=tour.way.length)tour=null}dirty=2}
   else{let f=(key.f|0)-(key.b|0)-joy.y,s=(key.r|0)-(key.l|0)+joy.x*.8;const t=(key.tl|0)-(key.tr|0);if(t){P.yaw+=t*1.9*dt;dirty=2}
    if(f||s){const l=Math.max(1,Math.hypot(f,s)),q=1.9*dt/l,S=Math.sin(P.yaw),C=Math.cos(P.yaw);P.x+=(-S*f+C*s)*q;P.z+=(-C*f-S*s)*q;push();push();dirty=2}}
-  if(P.z>17.55&&P.x<20)P.x=Math.min(16.9,Math.max(14.6,P.x));if(P.x>40&&P.z>19)P.x=Math.min(80,Math.max(45,P.x));P.z=Math.min(P.z,P.x>40?31.5:19.8)}
+  if(P.z>17.55&&P.x<20)P.x=Math.min(16.9,Math.max(14.6,P.x));if(P.x>72){P.x=Math.min(84.4,P.x);P.z=Math.max(-7.5,Math.min(28.6,P.z))}else P.z=Math.min(P.z,P.x>60?21.2:P.x>40?18.7:19.8)}
  for(const d of doors){const want=mode==='over'?.8:mode==='out'?0:+(Math.hypot(P.x-d.cx,P.z-d.cz)<1.45);if(Math.abs(want-d.t)>.002){d.t+=T.MathUtils.clamp(want-d.t,-dt*2.2,dt*2.2);const e=d.t*d.t*(3-2*d.t);d.g.rotation.y=d.base+d.open*e;dirty=2}}
  // the eye adapts: outside, indoors, darkroom
- const want=mode==='out'?EXP.out:mode==='over'?EXP.over:inR('dark',P.x,P.z,.05)?EXP.dark:inR('corridor',P.x,P.z,.05)?EXP.corridor:inR('entry',P.x,P.z,.1)?EXP.entry:P.x>45&&P.z>19?EXP.out*1.7:P.x>54.5?EXP.atrium:P.z>17.45&&P.x<20?EXP.out*2:inR('hall',P.x,P.z,.1)||inR('offices',P.x,P.z,.1)||inR('link2',P.x,P.z,.1)||inR('other',P.x,P.z,.06)?EXP.hall:EXP.room;
+ const want=mode==='out'?EXP.out:mode==='over'?EXP.over:inR('dark',P.x,P.z,.05)?EXP.dark:inR('corridor',P.x,P.z,.05)?EXP.corridor:inR('entry',P.x,P.z,.1)?EXP.entry:P.x>72.1?EXP.out*2.2:P.x>54.5?EXP.atrium:P.z>17.45&&P.x<20?EXP.out*2:inR('hall',P.x,P.z,.1)||inR('offices',P.x,P.z,.1)||inR('link2',P.x,P.z,.1)||inR('other',P.x,P.z,.06)?EXP.hall:EXP.room;
  if(snap){expo=want;snap=0}else if(Math.abs(Math.log(want/expo))>.004){expo*=Math.exp(Math.log(want/expo)*(1-Math.exp(-dt*3)));dirty=Math.max(dirty,2)}
  ren.toneMappingExposure=expo;{const e=envs[mode==='walk'&&P.x>45?1:0];if(e&&sc.environment!==e){sc.environment=e;dirty=Math.max(dirty,2)}}outK.value=mode==='out'?1:EXP.out*(1+1.1*Math.min(1,Math.max(0,Math.log(expo/EXP.out)/2.2)))/expo;glow.value=1/Math.max(expo,3);
 }
 function draw(){
  if(mode==='walk'){cam.position.set(P.x,floorY(P.z,P.x)+EYE,P.z);cam.rotation.set(P.pitch,P.yaw,0);
-  $('me').setAttribute('transform',`translate(${P.x} ${P.z}) rotate(${-P.yaw*180/PI})`);$('map').setAttribute('viewBox',`${Math.min(52,Math.max(-2.7,P.x-14))} ${P.z>22?4:-3.5} 26.8 23.2`);const r=roomAt(P.x,P.z);if(r!==here){here=r;$('where').textContent=names[r]}}
+  $('me').setAttribute('transform',`translate(${P.x} ${P.z}) rotate(${-P.yaw*180/PI})`);$('map').setAttribute('viewBox',`${Math.min(60,Math.max(-2.7,P.x-14))} ${P.x>45?Math.max(-9,Math.min(8,P.z-11.6)):-3.5} 26.8 23.2`);const r=roomAt(P.x,P.z);if(r!==here){here=r;$('where').textContent=names[r]}}
  else{const d=dist*O.z,cp=Math.cos(O.p),X=mode==='out';v.set(X?(innerWidth<innerHeight?13.6:10):8.6,X?2.4:-.2,X?10:6.6);cam.position.set(v.x+d*Math.sin(O.a)*cp,v.y+d*Math.sin(O.p),v.z+d*Math.cos(O.a)*cp);cam.lookAt(v);cam.updateMatrixWorld();
   if(!X)LR.forEach((r,i)=>{v.set(r[7],.9,r[8]).project(cam);const b=labs[i];b.style.transform=`translate(-50%,-50%) translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px)`})}
  ren.render(sc,cam)}
@@ -185,7 +186,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
 mgr.onLoad=()=>{if(ready)return;ready=true;
  // reflections: photograph the room from its middle, once
  G.cap.visible=false;expo=EXP.room;outK.value=EXP.out*2.1/expo;glow.value=1/expo;const rt=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),cc=new T.CubeCamera(.05,170,rt);cc.position.set(5.2,1.45,3.1);cc.update(ren,sc);
- const pm=new T.PMREMGenerator(ren);const env=pm.fromCubemap(rt.texture).texture;rt.dispose();envs[0]=env;outK.value=EXP.out*2.1/EXP.atrium;ren.render(sc,cam);const rt2=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});const c2=new T.CubeCamera(.05,170,rt2);c2.position.set(64.2,-.35,15.2);c2.update(ren,sc);envs[1]=pm.fromCubemap(rt2.texture).texture;rt2.dispose();sc.environment=env;
+ const pm=new T.PMREMGenerator(ren);const env=pm.fromCubemap(rt.texture).texture;rt.dispose();envs[0]=env;outK.value=EXP.out*2.1/EXP.atrium;ren.render(sc,cam);const rt2=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});const c2=new T.CubeCamera(.05,170,rt2);c2.position.set(65.2,-.3,7.6);c2.update(ren,sc);envs[1]=pm.fromCubemap(rt2.texture).texture;rt2.dispose();sc.environment=env;
  size();setMode('over');step(.016);draw();$('msg').hidden=true;requestAnimationFrame(loop);dirty=4};
 document.fonts?.ready.then(()=>dirty=2);
 window.__o={P,EXP,uRef,setMode,go:(x,z,a,p=-.05)=>{if(mode!=='walk')setMode('walk');tour=null;P.x=x;P.z=z;P.yaw=a;P.pitch=p;snap=1;dirty=4},redraw:()=>{snap=1;dirty=4}};
