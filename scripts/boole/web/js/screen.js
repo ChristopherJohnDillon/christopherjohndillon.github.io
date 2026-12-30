@@ -1,14 +1,48 @@
 // The big screen: projector, telly, or a laptop turned to face the room.
-import { html, useState, useEffect, useGame, useAwake, useCountdown, clock, Mark, QR, Media, Timer, joinUrl, pretty, cx, plural, DEMO } from './ui.js';
+import { html, useState, useEffect, useLayoutEffect, useRef, useGame, useAwake, useCountdown, clock, Mark, QR, Media, Timer, joinUrl, pretty, cx, plural, DEMO } from './ui.js';
 import { call } from './api.js';
 import { Table } from './team.js';
 
 // Shrinks a name until its longest word, and all of its lines, sit inside a round mat.
-const fit = (name) => Math.min(0.15, 1.42 / Math.max(6, ...name.split(/\s+/).map((w) => w.length)), 0.62 / Math.sqrt(Math.max(12, name.length))).toFixed(3);
+const fit = (name) => Math.min(0.15, 1.42 / Math.max(6, ...name.split(/\s+/).map((w) => Math.min(15, w.length))), 0.62 / Math.sqrt(Math.max(12, name.length))).toFixed(3);
+
+// Whatever the quizmaster has written has to fit the wall. Everything on the
+// big screen is sized from one unit, so if anything overflows, shrink the unit.
+function useFit(view) {
+  const ref = useRef();
+  const fitNow = () => {
+    const stage = ref.current?.querySelector('.stage');
+    if (!stage) return;
+    const mats = stage.querySelector('.mats');
+    if (mats) { // the lobby never shrinks its QR code, only the team mats
+      for (let s = 11; s >= 4.6; s -= 0.4) { mats.style.setProperty('--s', s); if (innerWidth <= innerHeight || mats.scrollHeight <= mats.clientHeight + 2) break; }
+      return;
+    }
+    const slack = Math.max(4, innerHeight * 0.008); // tight line heights spill a few pixels harmlessly
+    const over = () => [stage, ...stage.querySelectorAll('.screen-head,.screen-body,.screen-body>*,.grid,.grid figure>p,.board,.mats,.podium')].some((e) => e.scrollHeight > e.clientHeight + slack || e.scrollWidth > e.clientWidth + slack);
+    stage.style.setProperty('--k', 1);
+    if (innerWidth <= innerHeight || !over()) return; // upright phones scroll instead
+    let low = 0.3, high = 1;
+    for (let i = 0; i < 7; i++) { const k = (low + high) / 2; stage.style.setProperty('--k', k); if (over()) high = k; else low = k; }
+    stage.style.setProperty('--k', low);
+  };
+  // Refit when what's shown changes, not each time a team answers.
+  const shown = view && [view.phase, view.q, view.n, view.round?.id, view.teams?.length, view.reveal?.id, !!view.deadline, view.table?.map((t) => t.name).join(), view.sides?.length].join('|');
+  useLayoutEffect(fitNow);
+  useEffect(() => {
+    const again = () => requestAnimationFrame(fitNow);
+    addEventListener('resize', again); document.fonts?.ready.then(again);
+    const pics = [...(ref.current?.querySelectorAll('img,video') ?? [])];
+    pics.forEach((p) => p.addEventListener('load', again));
+    return () => { removeEventListener('resize', again); pics.forEach((p) => p.removeEventListener('load', again)); };
+  }, [shown]);
+  return ref;
+}
 
 export function Screen({ code, bar }) {
   const [view, status] = useGame({ role: 'screen', code }), [info, setInfo] = useState(null), [ready, setReady] = useState(DEMO || !!bar);
   useAwake();
+  const fitted = useFit(view);
   useEffect(() => { call('info', {}, null).then(setInfo, () => {}); }, []);
   if (!view) return html`<main class="screen"><p class="boot">Warming up…</p></main>`;
   if (view.gone) return html`<main class="screen"><div class="stage centre"><h1>No quiz has the code ${code}</h1><p>Open the big screen again from the quizmaster’s page.</p></div></main>`;
@@ -16,9 +50,9 @@ export function Screen({ code, bar }) {
   const Phase = { lobby: Lobby, intro: Intro, question: Question, marking: Marking, reveal: Reveal, scores: Scores, final: Final }[view.phase];
   // Browsers only allow sound and full screen after a press, so ask for one before the room fills up.
   const begin = () => { document.documentElement.requestFullscreen?.().catch(() => {}); setReady(true); };
-  return html`<main class=${cx('screen', 'at-' + view.phase)}>
+  return html`<main ref=${fitted} class=${cx('screen', 'at-' + view.phase)}>
     <${Phase} view=${view} url=${url} />
-    ${view.phase !== 'lobby' && html`<footer class="screen-foot"><${Mark} size=${22} /><span>${view.title}</span><${OpenNow} view=${view} />${!view.locked && !view.ended && html`<span>Join at ${pretty(url)} with code <b>${view.code}</b></span>`}${status === 'offline' && html`<span class="offline">Reconnecting…</span>`}</footer>`}
+    ${view.phase !== 'lobby' && html`<footer class="screen-foot"><${Mark} size=${22} /><span class="foot-title">${view.title}</span><${OpenNow} view=${view} />${!view.locked && !view.ended && html`<span>Join at ${pretty(url)} with code <b>${view.code}</b></span>`}${status === 'offline' && html`<span class="offline">Reconnecting…</span>`}</footer>`}
     ${bar}
     ${!ready && html`<button class="btn main start" onClick=${begin}>Go full screen with sound</button>`}
   </main>`;
@@ -31,9 +65,17 @@ function SideNote({ side, skew }) {
   return html`<span class="open-now"><b>${side.title}</b> ${left === null ? 'still open on your phones' : `closes in ${clock(left)}`}</span>`;
 }
 
-const Lobby = ({ view, url }) => html`<div class="stage lobby">
-  <section class="how"><h1>${view.title}</h1><${QR} text=${url} /><p>${DEMO ? 'Try-it mode, so join from the team phone view with' : html`Scan it, or go to <b>${pretty(url)}</b> and enter`}</p><p class="code">${view.code}</p>${view.sides.some((s) => s.st === 'open') && html`<p>${view.sides.filter((s) => s.st === 'open').map((s) => s.title).join(' and ')} is open on your phones. Start while you wait.</p>`}</section>
-  <section class="mats" aria-label="Teams">${view.teams.length ? view.teams.map((t, i) => html`<div class=${cx('team-mat', view.teams.length > 18 && 'small', view.teams.length > 40 && 'tiny')} key=${t.id} style=${`--tilt:${((i * 47) % 15) - 7}deg;--fit:${fit(t.name)}`}><span>${t.name}</span></div>`) : html`<p>Teams land here as they join.</p>`}</section></div>`;
+// The QR code gets as much wall as possible: people scan it from the back of the room.
+const Lobby = ({ view, url }) => {
+  const n = view.teams.length, open = view.sides.filter((s) => s.st === 'open').map((s) => s.title).join(' and ');
+  const title = Math.min(4.6, Math.sqrt(420 / (view.title.length * 0.74))).toFixed(2);
+  return html`<div class="stage lobby">
+    <${QR} text=${url} />
+    <section class="how"><h1 style=${`--t:${title}`}>${view.title}</h1>
+      <p>${DEMO ? 'Try-it mode, so join from the team phone view with' : html`Scan to play, or go to <b>${pretty(url)}</b> and enter`}</p><p class="code">${view.code}</p>
+      <p>${n > 0 && html`<b>${plural(n, 'team')} in.</b> `}${open && `${open} is open on your phones already.`}</p>
+      <div class="mats" aria-label="Teams, newest first">${n ? view.teams.map((t, i) => html`<div class="team-mat" key=${t.id} style=${`--tilt:${((i * 47) % 15) - 7}deg;--fit:${fit(t.name)}`}><span>${t.name}</span></div>`).reverse() : html`<p>Teams land here as they join.</p>`}</div></section></div>`;
+};
 
 const Intro = ({ view }) => html`<div class="stage centre"><p class="kicker">${view.round.tiebreak ? 'Level at the top' : `Round ${view.n} of ${view.of}`}</p><h1 class="huge">${view.round.title}</h1><p>${view.round.intro || plural(view.round.count, 'question')}</p></div>`;
 

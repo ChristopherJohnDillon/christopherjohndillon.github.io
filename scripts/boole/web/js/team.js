@@ -41,6 +41,9 @@ export function Play() {
   useAwake(!!mine);
   useAway(view, mine);
   const [aside, setAside] = useState(null); // the all-night round being looked at, and what the main round was doing
+  // Each new stage starts at the top. Questions within a round keep your place.
+  const stage = view && !view.gone && `${view.phase} ${view.n} ${view.phase === 'reveal' ? view.q : ''}`;
+  useEffect(() => { if (stage && !aside) scrollTo(0, 0); }, [stage]);
   const openSide = view?.sides?.find((s) => s.id === aside?.id && s.st === 'open');
   useEffect(() => { if (aside && view && !view.gone && !openSide) { toast(`${aside.title} has closed`); setAside(null); } }, [!openSide, aside?.id]);
   if (!mine) { go('/'); return null; }
@@ -156,7 +159,7 @@ function Slip({ q, value, send, shut }) {
   const job = useRef({ dirty: false, timer: 0 });
   // Another phone in the team may have changed it. Theirs wins unless this one is mid-edit.
   useEffect(() => { if (!job.current.dirty) { setDraft(value); setState(value === undefined ? '' : 'saved'); } }, [JSON.stringify(value)]);
-  useEffect(() => () => { if (job.current.dirty) { clearTimeout(job.current.timer); send('answer', { q: q.id, a: job.current.a }).catch(() => {}); } }, []);
+  useEffect(() => () => { if (job.current.dirty) { clearTimeout(job.current.timer); send('answer', { q: q.id, a: job.current.a }).catch((e) => { if (e.code === 'closed') toast(`Question ${q.n} closed before your last change arrived.`, true); }); } }, []);
 
   const push = async () => {
     const j = job.current, sent = JSON.stringify(j.a ?? null);

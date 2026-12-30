@@ -10,9 +10,9 @@ const cases = [
   ['Shakespere', ['Shakespeare'], 'close'], ['Tungstne', ['Tungsten'], 'close'], ['Botswanna', ['Botswana'], 'close'],
   // Classic traps: these must never score by themselves.
   ['Manet', ['Monet'], 'check'], ['Iraq', ['Iran'], 'check'], ['Austria', ['Australia'], 'check'], ['Slovenia', ['Slovakia'], 'check'],
-  ['Zambia', ['Gambia'], 'check'], ['Nigeria', ['Niger'], 'wrong'], ['Henry 7', ['Henry 8'], 'wrong'], ['Apollo 13', ['Apollo 11'], 'wrong'],
+  ['Zambia', ['Gambia'], 'check'], ['Nigeria', ['Niger'], 'check'], ['Henry 7', ['Henry 8'], 'wrong'], ['Apollo 13', ['Apollo 11'], 'wrong'],
   ['Mars', ['Jupiter'], 'wrong'], ['', ['Jupiter'], 'blank'], ['???', ['Jupiter'], 'blank'],
-  ['Shakespeare', ['William Shakespeare'], 'check'], ['William', ['William Shakespeare'], 'wrong'],
+  ['Shakespeare', ['William Shakespeare'], 'check'], ['William', ['William Shakespeare'], 'check'],
   ['River Thames', ['Thames'], 'check'], ['Paris or Rome', ['Paris'], 'check'],
   ['constructor', ['Jupiter'], 'wrong'], ['__proto__', ['Jupiter'], 'wrong'],
   ['東京', ['東京'], 'right'], ['Киев', ['Киев'], 'right'],

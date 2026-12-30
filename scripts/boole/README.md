@@ -81,11 +81,12 @@ Leave the address off for try-it mode: the same engine running in one browser, f
 
 ## How it marks
 
-Case, accents, punctuation, a leading "the" and number words never matter. After that:
+Case, accents, punctuation, a leading "the", number words and Roman numerals never matter, so "Henry the 8th" is Henry VIII and "a hundred" is 100. After that it compares word by word:
 
-- **Small slips score.** One wrong letter in a 6 to 9 letter answer, two in anything longer, as long as the first letter is right. You see these and can undo them.
+- **Small slips score.** One wrong letter in a 6 to 9 letter word, two in a longer one, if the first letter is right. So do words that sound the same, such as Stephen and Steven. You see these and can undo them.
 - **Near misses score nothing until you decide.** Short words (Monet or Manet), surnames on their own, extra words, "Paris or Rome".
-- **Digits have to match.** Apollo 13 is never a typo for Apollo 11.
+- **A different real answer is never a typo.** Iceland doesn't score for Ireland. About 600 countries, capitals, elements, names and the like are listed in `web/engine/words.js`; add your own.
+- **Numbers have to match.** Apollo 13 isn't Apollo 11, and Elizabeth I isn't Elizabeth II.
 
 You rule on an answer once and it covers every team that wrote it. Totals are worked out from the answers each time, so changing a ruling fixes every score.
 

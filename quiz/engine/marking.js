@@ -7,32 +7,8 @@
 //   part   some of a list was right
 //   wrong / blank
 
-// No prototype on lookup tables: a team is free to answer "constructor".
-const table = (o) => Object.assign(Object.create(null), o);
-
-const NUMBER_WORDS = table(Object.fromEntries(
-  ('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen ' +
-   'fifteen sixteen seventeen eighteen nineteen twenty').split(' ').map((w, i) => [w, String(i)])
-));
-Object.assign(NUMBER_WORDS, {
-  thirty: '30', forty: '40', fifty: '50', sixty: '60', seventy: '70', eighty: '80', ninety: '90',
-  first: '1st', second: '2nd', third: '3rd', fourth: '4th', fifth: '5th', sixth: '6th',
-  seventh: '7th', eighth: '8th', ninth: '9th', tenth: '10th',
-});
-
-// "twenty two" and "twenty-two" are 22. Runs before single words are swapped.
-const UNITS = 'one|two|three|four|five|six|seven|eight|nine';
-const TENS = 'twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety';
-const joinTens = (t) => t.replace(new RegExp(`\\b(${TENS})[ -]?(${UNITS})\\b`, 'g'), (_, a, b) => String(Number(NUMBER_WORDS[a]) + Number(NUMBER_WORDS[b])));
-
-export function norm(s) {
-  let t = String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  t = t.replace(/ß/g, 'ss').replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/œ/g, 'oe').replace(/ł/g, 'l');
-  t = t.replace(/&/g, ' and ').replace(/['’‘`.]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const words = joinTens(t).split(' ').filter(Boolean).map((w) => NUMBER_WORDS[w] ?? w);
-  if (words.length > 1 && ['the', 'a', 'an'].includes(words[0])) words.shift();
-  return words.join(' ');
-}
+import { norm, plain, sound, joinNumbers, table, KNOWN } from './words.js';
+export { norm };
 
 const squash = (s) => s.replace(/ /g, '');
 const digits = (s) => (s.match(/\d+/g) || []).join(',');
@@ -57,47 +33,75 @@ export function distance(a, b) {
   return prev[w];
 }
 
-// How many slips are forgiven outright. Short words get none, because one
+// How many slips are forgiven in one word. Short words get none, because one
 // letter is the difference between Monet and Manet, or Iran and Iraq.
 const forgiven = (len) => (len <= 5 ? 0 : len <= 9 ? 1 : 2);
 
-const sameWord = (a, b) => a === b || (Math.min(a.length, b.length) >= 6 && distance(a, b) <= 1);
-
 const RANK = { right: 3, close: 2, check: 1, wrong: 0 };
+const worse = (a, b) => (RANK[a] < RANK[b] ? a : b);
+
+function compareWord(g, w) {
+  if (g === w) return 'right';
+  if (/\d/.test(g + w)) return 'wrong'; // numbers are never typos of each other
+  const alike = sound(g) === sound(w);
+  if (KNOWN.has(g) && KNOWN.has(w) && alike) return 'check'; // Marie or Mary
+  if (KNOWN.has(g) && !alike) return distance(g, w) <= 2 ? 'check' : 'wrong';
+  if (alike) return 'close';
+  const d = distance(g, w), ok = forgiven(w.length);
+  if (d <= ok && g[0] === w[0]) return 'close';
+  if (w.length >= 3 && d <= ok + 1 && d < w.length / 2) return 'check';
+  const [short, long] = g.length < w.length ? [g, w] : [w, g];
+  return short.length >= 3 && long.startsWith(short) ? 'check' : 'wrong'; // Leo for Leonardo
+}
+
+function compare(given, want, strict) {
+  const bare = (s) => s.replace(/^an? (?=.)/, '');
+  if (given === want || squash(given) === squash(want) || bare(given) === want || given === bare(want)) return 'right';
+  const gt = given.split(' '), wt = want.split(' ');
+  // Apollo 13 isn't Apollo 11. But "Elizabeth" for "Elizabeth II" is one to ask about.
+  if (digits(given) !== digits(want)) return !digits(given) && squash(given) === squash(want.replace(/\d+/g, '')) ? 'check' : 'wrong';
+  let best = 'wrong';
+  if (gt.length === wt.length) {
+    const words = gt.map((g, i) => compareWord(g, wt[i]));
+    best = words.reduce(worse);
+    // On its own, a short word that only sounds right isn't enough (Cook, Coke), nor is a stray s (Alien, Aliens).
+    if (best === 'close' && wt.length === 1 && (want.length < 5 || given + 's' === want || want + 's' === given)) best = 'check';
+  }
+  if (best === 'close') return strict ? 'check' : 'close';
+  if (best === 'check') return best;
+  const g = squash(given), w = squash(want);
+  if (w.length >= 8 && distance(g, w) <= 2) return 'check';
+  const has = (list, t) => list.some((x) => RANK[compareWord(x, t)] >= 2);
+  if (w.length >= 3 && wt.every((t) => has(gt, t))) return 'check'; // "River Thames" for "Thames", or "Paris or Rome"
+  if (gt.some((t) => t.length >= 4) && gt.every((t) => has(wt, t))) return 'check'; // "Shakespeare" for "William Shakespeare"
+  if (g.length >= 5 && (w.endsWith(g) || w.startsWith(g))) return 'check'; // "Di Caprio"
+  return 'wrong';
+}
 
 export function markText(answer, accepted, strict = false) {
   const given = norm(answer);
   if (!given) return 'blank';
   let best = 'wrong';
-  const raise = (s) => { if (RANK[s] > RANK[best]) best = s; };
   for (const raw of accepted) {
     const want = norm(raw);
     if (!want) continue;
-    if (given === want || squash(given) === squash(want)) return 'right';
-    if (digits(given) !== digits(want)) continue; // Apollo 11 is never a typo of Apollo 13
-    const g = squash(given), w = squash(want);
-    const d = distance(g, w);
-    if (!strict && d <= forgiven(w.length) && g[0] === w[0]) raise('close');
-    else if (w.length >= 3 && d <= forgiven(w.length) + 1 && d < w.length / 2) raise('check');
-    const gt = given.split(' '), wt = want.split(' ');
-    const inGiven = (t) => gt.some((x) => sameWord(x, t));
-    const inWant = (t) => wt.some((x) => sameWord(x, t));
-    // "River Thames" for "Thames", or a scattergun "Paris or Rome"
-    if (w.length >= 3 && wt.every(inGiven)) raise('check');
-    // "Shakespeare" for "William Shakespeare"
-    if (wt.length > 1 && gt.every(inWant) && sameWord(gt.at(-1), wt.at(-1)) && gt.at(-1).length >= 3) raise('check');
+    const got = compare(given, want, strict);
+    if (got === 'right') return got;
+    if (RANK[got] > RANK[best]) best = got;
   }
   return best;
 }
 
-const SCALE = table({ k: 1e3, thousand: 1e3, m: 1e6, mn: 1e6, million: 1e6, bn: 1e9, b: 1e9, billion: 1e9, trillion: 1e12, tn: 1e12 });
+const SCALE = table({ hundred: 100, k: 1e3, thousand: 1e3, m: 1e6, mn: 1e6, million: 1e6, bn: 1e9, b: 1e9, billion: 1e9, trillion: 1e12, tn: 1e12 });
 
 // `target` is the right answer. A bare "m" only means million when the answer is
 // that sort of size; otherwise "828 m" is a height.
 export function parseNumber(s, target = 0) {
   if (typeof s === 'number') return Number.isFinite(s) ? s : null;
-  let t = joinTens(String(s ?? '').toLowerCase().trim());
-  t = t.replace(/\b[a-z]+\b/g, (w) => (/^\d+$/.test(NUMBER_WORDS[w] ?? '') ? NUMBER_WORDS[w] : w));
+  let t = plain(s).trim();
+  if (/^(none|nil|nought|naught)$/.test(t)) return 0;
+  t = t.replace(/\ba half\b/g, 'half').replace(/^half$/, '0.5').replace(/(^|\s)(\d+)\s*\/\s*(\d+)(?=\s|$)/g, (m, a, n, k) => (Number(k) ? `${a}${n / k}` : m));
+  t = joinNumbers(t.split(/[\s-]+(?=[a-z])|\s+/).filter(Boolean)).join(' ').replace(/(\d+) and half\b/g, '$1.5');
   t = t.replace(/(\d)[, ](?=\d{3}(\D|$))/g, '$1').replace(/(\d),(?=\d)/g, '$1.');
   const all = [...t.matchAll(/(minus\s+|[-−])?(\d+(?:\.\d+)?|\.\d+)\s*([a-z]+)?/g)];
   if (all.length !== 1) return null;

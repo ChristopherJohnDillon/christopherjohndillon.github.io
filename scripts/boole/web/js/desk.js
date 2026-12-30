@@ -47,8 +47,8 @@ export function Desk({ page, id, user, setUser }) {
   const out = async () => { await call('logout').catch(() => {}); staffKey.set(null); setUser(null); go('/'); };
   return html`<main class="desk"><header class="desk-top"><a href="#/" aria-label="Home"><${Mark} size=${28} /></a>
       <nav>${Object.entries(tabs).map(([k, v]) => html`<a key=${k} href=${'#/desk/' + k} aria-current=${page === k || (page === 'quiz' && k === 'quizzes') ? 'page' : null}>${v}</a>`)}</nav>
-      <button class="quiet" onClick=${out}>Sign out</button></header>
-    ${page === 'quiz' ? html`<${QuizEditor} key=${id} id=${id} />` : page === 'questions' ? html`<${Bank} />` : page === 'people' ? html`<${People} user=${user} />` : html`<${Quizzes} />`}</main>`;
+      <button class="quiet out" onClick=${out}>Sign out</button></header>
+    ${page === 'quiz' ? html`<${QuizEditor} key=${id} id=${id} />` : page === 'questions' ? html`<${Bank} />` : page === 'people' ? html`<${People} user=${user} out=${out} />` : html`<${Quizzes} />`}</main>`;
 }
 
 // ------------------------------------------------------------------- quizzes
@@ -214,8 +214,10 @@ export function QuestionEditor({ q, onSaved, onClose, more }) {
     if (s.type === 'text' && q?.accept) s.accept = q.accept;
     return s;
   });
-  const [error, setError] = useState(''), [busy, setBusy] = useState('');
-  const set = (patch) => { setF((x) => ({ ...x, ...patch })); setError(''); };
+  const [error, setError] = useState(''), [busy, setBusy] = useState(''), [leaving, setLeaving] = useState(false);
+  const first = useRef(JSON.stringify(f));
+  const close = () => (JSON.stringify(f) === first.current || leaving ? onClose() : setLeaving(true));
+  const set = (patch) => { setF((x) => ({ ...x, ...patch })); setError(''); setLeaving(false); };
   const val = (k) => (e) => set({ [k]: e.target.value });
   const save = async (again) => {
     setBusy('save');
@@ -227,7 +229,7 @@ export function QuestionEditor({ q, onSaved, onClose, more }) {
     if (type === 'truefalse') return set({ type: 'choice', options: ['True', 'False'], correct: 0 });
     return set({ type });
   };
-  return html`<${Dialog} title=${q?.id ? 'Edit question' : 'New question'} wide onClose=${onClose}>
+  return html`<${Dialog} title=${q?.id ? 'Edit question' : 'New question'} wide onClose=${close}>
     <${Segments} label="Question type" value=${f.type} options=${TYPES} onChange=${pickType} />
     <${Field} label="Question"><textarea rows="3" value=${f.text} maxlength="1000" onInput=${val('text')}></textarea><//>
     <${MediaField} media=${f.media} onChange=${(media) => set({ media })} />
@@ -244,7 +246,8 @@ export function QuestionEditor({ q, onSaved, onClose, more }) {
     <div class="row top"><${Field} label=${f.type === 'list' ? 'Points each' : 'Points'}><input class="narrow" type="number" min="0" max="100" step="0.5" value=${f.points} onInput=${val('points')} /><//><${Field} label="Category"><input value=${f.category} maxlength="40" onInput=${val('category')} /><//></div>
     <${Field} label="Something to add when you give the answer"><input value=${f.fact} maxlength="500" onInput=${val('fact')} /><//>
     ${error && html`<p class="error" role="alert">${error}</p>`}
-    <div class="dialog-foot">${more && html`<button class="btn" disabled=${!!busy} onClick=${() => save(true)}>Save and write another</button>`}<button class="btn main" disabled=${!!busy} onClick=${() => save(false)}>Save question</button></div><//>`;
+    <div class="dialog-foot">${leaving ? html`<p role="alert"><b>${q?.id ? 'Your changes aren’t saved.' : 'This question isn’t saved.'}</b></p><button class="btn" onClick=${onClose}>${q?.id ? 'Drop the changes' : 'Throw it away'}</button><button class="btn main" onClick=${() => setLeaving(false)}>Keep writing</button>`
+    : html`${more && html`<button class="btn" disabled=${!!busy} onClick=${() => save(true)}>Save, then another</button>`}<button class="btn main" disabled=${!!busy} onClick=${() => save(false)}>Save question</button>`}</div><//>`;
 }
 
 const Rows = ({ items, onChange, label, add, max = 40 }) => html`<div class="stack">${items.map((x, i) => html`<div class="row nowrap" key=${i}><input aria-label=${`${label} ${i + 1}`} value=${x} maxlength="200" onInput=${(e) => onChange(items.map((y, k) => (k === i ? e.target.value : y)))} />${items.length > 1 && html`<button type="button" class="nudge-x" aria-label=${`Remove ${label.toLowerCase()} ${i + 1}`} onClick=${() => onChange(items.filter((_, k) => k !== i))}><${X} /></button>`}</div>`)}${items.length < max && html`<button type="button" class="quiet" onClick=${() => onChange([...items, ''])}>${add}</button>`}</div>`;
@@ -282,7 +285,7 @@ function MediaField({ media, onChange }) {
 
 // -------------------------------------------------------------------- people
 
-function People({ user }) {
+function People({ user, out }) {
   const [list, setList] = useState([]), [f, setF] = useState({ name: '', password: '', role: 'quizmaster' }), [pw, setPw] = useState({ old: '', password: '' }), [ask, setAsk] = useState(null), [reset, setReset] = useState(null);
   const admin = user.role === 'admin';
   const load = () => admin && call('users.list').then(setList, oops);
@@ -293,7 +296,7 @@ function People({ user }) {
       <ul class="cards">${list.map((u) => html`<li key=${u.id} class="card"><div><h2>${u.name}</h2><p>${u.role === 'admin' ? 'Admin' : 'Quizmaster'}${u.id === user.id ? ', you' : ''}</p></div>${u.id !== user.id && html`<div class="row"><button class="btn" onClick=${() => setReset({ ...u, password: '' })}>Set a new password</button><button class="quiet" onClick=${() => setAsk({ title: `Remove ${u.name}?`, body: 'They’re signed out straight away. Their quizzes stay.', action: `Remove ${u.name}`, onYes: () => call('users.remove', { id: u.id }).then(load, oops) })}>Remove</button></div>`}</li>`)}</ul>
       <form class="panel" onSubmit=${add}><h2>Add someone</h2><div class="row top"><${Field} label="Name"><input value=${f.name} autocomplete="off" onInput=${(e) => setF({ ...f, name: e.target.value })} /><//><${Field} label="Password to give them"><input value=${f.password} autocomplete="off" onInput=${(e) => setF({ ...f, password: e.target.value })} /><//></div>
         <${Segments} label="Role" value=${f.role} options=${{ quizmaster: 'Quizmaster', admin: 'Admin' }} onChange=${(role) => setF({ ...f, role })} /><button class="btn main">Add them</button></form></section>`}
-    <section><h1>Your password</h1><form class="panel" onSubmit=${change}><div class="row top"><${Field} label="Current password"><input type="password" autocomplete="current-password" value=${pw.old} onInput=${(e) => setPw({ ...pw, old: e.target.value })} /><//><${Field} label="New password"><input type="password" autocomplete="new-password" value=${pw.password} onInput=${(e) => setPw({ ...pw, password: e.target.value })} /><//></div><button class="btn">Change password</button></form></section>
+    <section><h1>Your password</h1><form class="panel" onSubmit=${change}><div class="row top"><${Field} label="Current password"><input type="password" autocomplete="current-password" value=${pw.old} onInput=${(e) => setPw({ ...pw, old: e.target.value })} /><//><${Field} label="New password"><input type="password" autocomplete="new-password" value=${pw.password} onInput=${(e) => setPw({ ...pw, password: e.target.value })} /><//></div><button class="btn">Change password</button></form><button class="btn out-here" onClick=${out}>Sign out of this device</button></section>
     ${reset && html`<${Dialog} title=${`New password for ${reset.name}`} onClose=${() => setReset(null)}><form onSubmit=${async (e) => { e.preventDefault(); try { await call('users.reset', { id: reset.id, password: reset.password }); toast('Password set'); setReset(null); } catch (err) { oops(err); } }}><${Field} label="Password to give them"><input value=${reset.password} onInput=${(e) => setReset({ ...reset, password: e.target.value })} /><//><button class="btn main">Set password</button></form><//>`}
     ${ask && html`<${Confirm} ...${ask} onClose=${() => setAsk(null)} />`}`;
 }
