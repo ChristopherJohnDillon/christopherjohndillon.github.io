@@ -17,6 +17,7 @@
 
 
 
+
 <meta name="claude:search" content="A walkable, realistically lit 3D reconstruction of the temporary hut that housed the medical photography department at Altnagelvin hospital, around 2009. Shows a double front doors, a steep internal corridor beside a courtyard ringed by prefab huts, storage, a main space with workbench and large format printers, an angled computer alcove, an office and a darkroom with sinks, all with aged 1980s finishes. Look from outside, orbit a cutaway, follow a guided walk or move in first person. Also called a virtual tour or dollhouse view.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@450;600;750&display=swap">
 <style>
@@ -125,7 +126,7 @@ $('map').innerHTML=Object.keys(R).filter(k=>k!=='front'&&k!=='fore').map(k=>R[k]
  +planW.map(r=>`<rect x="${r[0]-.03}" y="${r[1]-.03}" width="${r[2]-r[0]+.06}" height="${r[3]-r[1]+.06}" fill="#f3f6fc"/>`).join('')
  +planGl.map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" fill="#7fc4ff"/>`).join('')+'<path id="me" d="M0-.75L.5.5L0 .22L-.5.5Z" fill="#ff4f00" stroke="#fff" stroke-width=".1"/>';
 function setMode(k){mode=k;const w=k==='walk',o=k==='over';O=k==='out'?EXT:CUT;for(const[b,n]of[['bX','out'],['bO','over'],['bW','walk']])$(b).setAttribute('aria-pressed',k===n);$('hud').hidden=$('rooms').hidden=!w;$('start').hidden=w;$('labels').hidden=!o;
- G.ceil.visible=G.out.visible=G.yard.visible=G.roof.visible=G.hosp.visible=!o;doors.forEach(d=>{if(d.far)d.g.visible=!o});G.cap.visible=o;sc.background=navy;snap=1;size();
+ G.ceil.visible=G.out.visible=G.yard.visible=G.roof.visible=G.hosp.visible=G.spin.visible=!o;doors.forEach(d=>{if(d.far)d.g.visible=!o});G.cap.visible=o;sc.background=navy;snap=1;size();
  if(!w){tour=null;here='';$('where').textContent=o?'Drag to turn':'Altnagelvin, about 2009'}dirty=3}
 const cut=f=>{$('fade').style.opacity=1;setTimeout(()=>{f();dirty=3;$('fade').style.opacity=0},190)};
 function stand(k){const r=ROOMS.find(q=>q[0]===k);tour=null;cut(()=>{setMode('walk');P.x=r[3];P.z=r[4];P.yaw=yawTo(r[5],r[6]);P.pitch=k==='fore'?.16:k==='corridor'?.08:-.12})}
@@ -136,7 +137,8 @@ $('map').addEventListener('click',e=>{const q=new DOMPoint(e.clientX,e.clientY).
 // guided walk: x,z,look x,look z,pause seconds
 const WAY=[[15.75,19.4,15.75,12,1.3],[15.75,16.3,15.75,12,1],[16.95,15.1,25,14.95,1.8],[14.5,15.35,8,15.35,.4],[12.75,15.35,8,15.35,1.3],[12.2,15.4,12,9,.4],[12,14.9,12,8,.7],[12,13.4,12,4,.1],[12,9.4,14.5,7.9,.3],[12,7.6,19,8.9,2.4],[12,6.95,12,4,.3],[12,5.15,12,2,1.8],[10.3,5.1,3,3.4,.2],[8.5,3.9,0,2.8,1.2],[8.5,3.1,10.9,2.88,2],[9.1,.56,12,.5,.5],[10.85,.3,13.6,-1.5,2.4],[11.5,-1.7,15.2,-1.6,2],[10.9,.35,9,.6,.1],[9.0,.75,3,3,.1],[8.5,2.7,7.1,.3,1.4],[5.9,3.9,.4,2.3,1.9],[5.3,4.2,4.9,6,1.4],[3.7,4.5,2,5.7,1.4],[1.2,4.75,-1,5.2,.2],[.75,5.3,-2,5.3,.5],[-1.2,5.4,-.75,2.4,2.8]];
 const go=(way,x,z,yaw)=>cut(()=>{setMode('walk');P.x=x;P.z=z;P.yaw=yaw;P.pitch=.02;snap=1;tour={way,i:0,w:0}});
-const HOSP=[[83,18.6,72,11,2.2],[76.4,15.2,66,14.9,.4],[71.0,14.95,64,14.2,.5],[68.3,14.7,62,13.6,.5],[65.8,13.7,61.6,13.6,1.3],[65.9,8.4,70,7.4,.4],[68.1,7.1,70,4.9,2],[66.2,7.0,66.4,0,.1],[66.4,4.1,72,1.2,.3],[67.4,1.9,72,1.6,1.8],[65.6,3.4,62.2,1.5,.2],[62.15,3.4,62.15,-2,.3],[62.15,-.2,62.15,-2.6,1.2],[62.2,3.6,63,9,.1],[64.7,7.2,64.8,16,.1],[64.4,15.9,62,18.9,1],[60,16.8,50,15.87,.2],[55.7,15.87,40,15.87,.2],[50,15.87,30,15.87,0],[37.8,15.87,25,15.8,.2],[33,15.87,20,15.4,0],[20,15.0,12,15,.2],[16.6,15.15,13,15.35,.3]];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HOSP=[[83,18.6,72,11,2.2],[76.4,15.2,66,14.9,.4],[71.0,14.95,64,14.2,.5],[68.3,14.7,62,13.6,.5],[65.8,13.7,61.6,13.6,1.3],[63.9,11.4,63.6,0,.1],[63.8,4.4,66.6,1.6,.1],[66.3,1.6,68.3,8.6,1.8],[66.0,3.5,67.0,4.4,1],[66.2,4.7,66.6,9,0],[66.75,6.5,66.7,10,2],[66.2,4.4,66.3,2,0],[66.6,3.0,70,3.4,0],[69.6,3.4,70.2,8,.1],[69.55,6.3,70.3,9.8,1.4],[69.6,3.6,72,3.0,1],[66.4,2.9,62.4,1.5,.1],[62.15,3.4,62.15,-2,.3],[62.15,-.2,62.15,-2.6,1.2],[62.2,3.6,63,9,.1],[63.8,7.2,64.1,16,.1],[64.4,15.9,62,18.9,1],[60,16.8,50,15.87,.2],[55.7,15.87,40,15.87,.2],[50,15.87,30,15.87,0],[37.8,15.87,25,15.8,.2],[33,15.87,20,15.4,0],[20,15.0,12,15,.2],[16.6,15.15,13,15.35,.3]];
 $('tour').onclick=()=>go(WAY,15.75,19.6,0);$('tour2').onclick=()=>go([...HOSP,...WAY.slice(WAY.findIndex(w=>w[0]===14.5))],84.2,20.5,.92);
 $('bW').title='Walk around freely';
 
@@ -170,6 +172,7 @@ function step(dt){
   else{let f=(key.f|0)-(key.b|0)-joy.y,s=(key.r|0)-(key.l|0)+joy.x*.8;const t=(key.tl|0)-(key.tr|0);if(t){P.yaw+=t*1.9*dt;dirty=2}
    if(f||s){const l=Math.max(1,Math.hypot(f,s)),q=1.9*dt/l,S=Math.sin(P.yaw),C=Math.cos(P.yaw);P.x+=(-S*f+C*s)*q;P.z+=(-C*f-S*s)*q;push();push();dirty=2}}
   if(P.z>17.55&&P.x<20)P.x=Math.min(16.9,Math.max(14.6,P.x));if(P.x>72){P.x=Math.min(84.4,P.x);P.z=Math.max(-7.5,Math.min(28.6,P.z))}else P.z=Math.min(P.z,P.x>60?21.2:P.x>40?18.7:19.8)}
+ if(mode==='walk'&&!still&&Math.hypot(P.x-G.spin.position.x,P.z-G.spin.position.z)<2.6){G.spin.rotation.y+=dt*.55;dirty=2}
  for(const d of doors){const want=mode==='over'?.8:mode==='out'?0:+(Math.hypot(P.x-d.cx,P.z-d.cz)<1.45);if(Math.abs(want-d.t)>.002){d.t+=T.MathUtils.clamp(want-d.t,-dt*2.2,dt*2.2);const e=d.t*d.t*(3-2*d.t);d.g.rotation.y=d.base+d.open*e;dirty=2}}
  // the eye adapts: outside, indoors, darkroom
  const want=mode==='out'?EXP.out:mode==='over'?EXP.over:inR('dark',P.x,P.z,.05)?EXP.dark:inR('corridor',P.x,P.z,.05)?EXP.corridor:inR('entry',P.x,P.z,.1)?EXP.entry:P.x>72.1?EXP.out*2.2:P.x>54.5?EXP.atrium:P.z>17.45&&P.x<20?EXP.out*2:inR('hall',P.x,P.z,.1)||inR('offices',P.x,P.z,.1)||inR('link2',P.x,P.z,.1)||inR('other',P.x,P.z,.06)?EXP.hall:EXP.room;
@@ -186,7 +189,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
 mgr.onLoad=()=>{if(ready)return;ready=true;
  // reflections: photograph the room from its middle, once
  G.cap.visible=false;expo=EXP.room;outK.value=EXP.out*2.1/expo;glow.value=1/expo;const rt=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter}),cc=new T.CubeCamera(.05,170,rt);cc.position.set(5.2,1.45,3.1);cc.update(ren,sc);
- const pm=new T.PMREMGenerator(ren);const env=pm.fromCubemap(rt.texture).texture;rt.dispose();envs[0]=env;outK.value=EXP.out*2.1/EXP.atrium;ren.render(sc,cam);const rt2=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});const c2=new T.CubeCamera(.05,170,rt2);c2.position.set(65.2,-.3,7.6);c2.update(ren,sc);envs[1]=pm.fromCubemap(rt2.texture).texture;rt2.dispose();sc.environment=env;
+ const pm=new T.PMREMGenerator(ren);const env=pm.fromCubemap(rt.texture).texture;rt.dispose();envs[0]=env;outK.value=EXP.out*2.1/EXP.atrium;ren.render(sc,cam);const rt2=new T.WebGLCubeRenderTarget(256,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});const c2=new T.CubeCamera(.05,170,rt2);c2.position.set(63.7,-.3,6.2);c2.update(ren,sc);envs[1]=pm.fromCubemap(rt2.texture).texture;rt2.dispose();sc.environment=env;
  size();setMode('over');step(.016);draw();$('msg').hidden=true;requestAnimationFrame(loop);dirty=4};
 document.fonts?.ready.then(()=>dirty=2);
 window.__o={P,EXP,uRef,setMode,go:(x,z,a,p=-.05)=>{if(mode!=='walk')setMode('walk');tour=null;P.x=x;P.z=z;P.yaw=a;P.pitch=p;snap=1;dirty=4},redraw:()=>{snap=1;dirty=4}};
