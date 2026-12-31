@@ -1,6 +1,6 @@
-/* ---------- fun modes: a plague of wasps upstairs, and a hedge that won ---------- */
+/* ---------- fun modes: a plague of wasps in the attic bedroom, and a hedge that won ---------- */
 const FUN = (() => {
-  const R = Math.random, waspAt = [[.1, 3.65, .15, 3.7, F1 + .25, () => 5.15, 130], [1.7, 3.65, 4.1, 8.15, F1 + .25, () => 5.15, 80], [1.75, 3.65, 1.1, 7.3, F2 + .25, y => Math.min(8.6, roofU(y) - .2), 80]];
+  const R = Math.random, waspAt = [[1.75, 3.65, 1.1, 7.3, F2 + .25, y => Math.min(8.6, roofU(y) - .2), 290]];
   let wasps = null, hedge = null, list = [], ac = null, gain = null, on = false, t = 0;
   const o = new T3.Object3D(), up = p => p.z + (p.lift || 0) > 1.9 && p.z + (p.lift || 0) < 9;
   /* one wasp, nose along +z, colours held on the points */
@@ -14,8 +14,8 @@ const FUN = (() => {
   function makeWasps() {
     wasps = new T3.Group(); for (const r of waspAt) for (let i = 0; i < r[6]; i++) list.push({ r, near: i % 4 === 0, c: [r[0] + R() * (r[1] - r[0]), r[2] + R() * (r[3] - r[2]), R()], a: [0, 1, 2, 3, 4, 5].map(() => R() * 6.28), f: [0, 1, 2, 3, 4, 5].map(() => .7 + R() * 2.6), s: 1.5 + R() * .7, q: [0, 0, 0] });
     const m = new T3.InstancedMesh(shape(), new T3.MeshStandardMaterial({ vertexColors: true, side: 2, roughness: .45, envMapIntensity: .6 }), list.length); m.instanceMatrix.setUsage(T3.DynamicDrawUsage); m.frustumCulled = false; wasps.add(m); wasps.userData.m = m;
-    /* the paper nest, in the corner of my room */
-    const nm = new T3.MeshStandardMaterial({ color: 0xb7a88c, roughness: 1, envMapIntensity: .3 }), nest = (x, y, z, s) => { for (let i = 0; i < 9; i++) { const k = Math.sin((i + .8) / 9.6 * Math.PI), e = new T3.Mesh(new T3.TorusGeometry(.13 * k * s, .034 * s, 8, 22), nm); e.rotation.x = Math.PI / 2; e.position.copy(V(x, y, z - i * .034 * s)); wasps.add(e); } const h = new T3.Mesh(new T3.SphereGeometry(.03 * s, 10, 8), new T3.MeshBasicMaterial({ color: 0x0c0906 })); h.position.copy(V(x, y, z - .31 * s)); wasps.add(h); }; nest(3.3, .5, 5.28, 1.5); nest(3.3, 7.7, 5.28, .9); nest(2.6, 4.15, 8.95, 1.1); scene.add(wasps);
+    /* the paper nest, hung from the attic slopes */
+    const nm = new T3.MeshStandardMaterial({ color: 0xb7a88c, roughness: 1, envMapIntensity: .3 }), nest = (x, y, z, s) => { for (let i = 0; i < 9; i++) { const k = Math.sin((i + .8) / 9.6 * Math.PI), e = new T3.Mesh(new T3.TorusGeometry(.13 * k * s, .034 * s, 8, 22), nm); e.rotation.x = Math.PI / 2; e.position.copy(V(x, y, z - i * .034 * s)); wasps.add(e); } const h = new T3.Mesh(new T3.SphereGeometry(.03 * s, 10, 8), new T3.MeshBasicMaterial({ color: 0x0c0906 })); h.position.copy(V(x, y, z - .31 * s)); wasps.add(h); }; nest(2.5, 5.7, roofU(5.7) - .02, 1.5); nest(3.35, 6.6, roofU(6.6) - .02, .9); nest(2.4, 1.7, roofU(1.7) - .02, 1.1); scene.add(wasps);
   }
   /* the hedge: about 26,000 leaves, front and back */
   function makeHedge() {
