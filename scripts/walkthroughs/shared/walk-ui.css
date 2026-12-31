@@ -24,3 +24,4 @@ h1{font-size:17px;font-weight:750;line-height:1.1;margin:0 0 3px}
 #msg{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:var(--deep);font-size:18px}
 @media(max-width:385px){h1{font-size:15px}.seg button{padding:0 8px;font-size:13px}#ttl{padding-inline:10px}}
 @media(pointer:coarse){#keys{display:none}}@media(pointer:fine){#joy{display:none}}
+@media(max-width:430px){#ttl{max-width:142px}}
