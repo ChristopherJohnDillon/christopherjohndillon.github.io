@@ -51,7 +51,7 @@ const desktop=k=>cv(1024,640,(g,w,h)=>{const F=(c,x,y,W,H)=>{g.fillStyle=c;g.fil
  for(let p=0;p<3;p++){const y=40+p*190;F('#c4c4c4',780,y,232,178);F('#a9a9a9',780,y,232,16);if(p===0){F('#222',790,y+26,212,104);g.fillStyle='#bbb';g.beginPath();g.moveTo(790,y+130);for(let i=0;i<=212;i+=3)g.lineTo(790+i,y+130-88*Math.exp(-(((i-80)/38)**2))-50*Math.exp(-(((i-160)/22)**2))*(.8+.4*rnd()));g.lineTo(1002,y+130);g.fill()}else for(let i=0;i<5;i++){F(i===1&&p===2?'#7d95b5':'#d9d9d9',788,y+24+i*29,216,26);F('#777',794,y+27+i*29,24,20);Tx(['Curves 1','Dust + scratches','Levels','Copy','Background'][i],828,y+42+i*29,12)}}});
 
 /* ---------- Materials ---------- */
-const pend=[],load=(n,srgb)=>{const t=new T.TextureLoader(buildModel.mgr).load('tex/'+n+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t};
+const pend=[],load=(n,srgb)=>{const g=buildModel.pg.tex,q=n.replace('_n',''),k={brick:'obrick',carpet:'ocarpet',grass:'ograss',pave:'opave',stone:'ostone'}[q]||q;if(q!=='ward'&&q!=='wing')return g(k,q!==n);const t=new T.TextureLoader(buildModel.mgr).load('tex/'+n+'.webp');t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t};
 const grunge=load('grunge');
 const defs={},m={},ALB={carpet:[.036,.115,.112],wall:[.59,.51,.34],ceil:[.5,.45,.32],door:[.055,.018,.009],oak:[.2,.09,.035],ply:[.32,.175,.07],fabric:[.11,.042,.018],clad:[.034,.024,.018],brick:[.155,.08,.047],stone:[.195,.15,.095],pave:[.13,.13,.095],tar:[.09,.09,.083],grass:[.07,.105,.025],ward:[.22,.24,.245]};
 const M=(color,rough=.8,o={})=>{const q=new T.MeshStandardMaterial({color,roughness:rough,...o});q.userData.env=o.envMapIntensity??1;return q};
