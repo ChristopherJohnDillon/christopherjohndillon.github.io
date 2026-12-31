@@ -1,6 +1,6 @@
 /* ---------- fun modes: a plague of wasps in the attic bedroom, and a hedge that won ---------- */
 const FUN = (() => {
-  const R = Math.random, waspAt = [[1.75, 3.65, 1.1, 7.3, F2 + .25, y => Math.min(8.6, roofU(y) - .2), 290]];
+  const R = Math.random, waspAt = [[1.75, 3.65, 1.1, 7.3, F2 + .25, y => Math.min(8.6, roofU(y) - .2), 270], [.1, 1.75, 1.0, 2.5, F2 + .25, y => roofU(y) - .15, 60]];
   let wasps = null, hedge = null, list = [], ac = null, gain = null, on = false, t = 0;
   const o = new T3.Object3D(), up = p => p.z + (p.lift || 0) > 1.9 && p.z + (p.lift || 0) < 9;
   /* one wasp, nose along +z, colours held on the points */
