@@ -11,22 +11,23 @@
 <meta property="og:image" content="https://christopherdillon.me/walled-city-brewery/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/3d/engine/walk-ui.css?v=c82a006b">
-<link rel="preload" as="image" href="light-dinner.webp"><link rel="preload" as="image" href="signs.webp">
+<link rel="preload" as="image" href="light-dinner.webp?v=98a566db"><link rel="preload" as="image" href="signs.webp?v=13c98894">
 <style>
+.pl{display:grid;place-items:center;min-height:44px;padding:0 10px;font:600 14px/1 Archivo,system-ui,sans-serif;color:var(--ink);text-decoration:none;background:var(--navy);border:1px solid var(--line);border-left:0;border-radius:0 6px 6px 0}.seg:has(.pl) button:last-of-type{border-radius:0}.pl:focus-visible{outline:3px solid #fff}
 #map{width:132px}@media(max-width:430px){#map{width:102px}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Walkable 3D model of the Walled City Brewery and Ebrington Square"></canvas>
-<div id="top"><div id="ttl"><a id="all" href="/3d/">&larr; All models</a><h1>Walled City Brewery</h1><p id="where">12 January 2025</p></div>
-<div id="side"><div class="seg"><button id="bX" aria-pressed="false">Outside</button><button id="bO" aria-pressed="false">Cutaway</button><button id="bW" aria-pressed="true">Walk</button></div><div class="seg"><button id="mC" aria-pressed="false">Ceremony</button><button id="mD" aria-pressed="true">Dinner</button></div></div></div>
+<div id="top"><div id="ttl"><a id="all" href="/3d/">&larr; All models</a><h1>Walled City Brewery</h1><p id="where">Ebrington Square, Derry</p></div>
+<div id="side"><div class="seg"><button id="bX" aria-pressed="false">Outside</button><button id="bO" aria-pressed="false">Cutaway</button><button id="bW" aria-pressed="true">Walk</button></div><div class="seg"><button id="mC" aria-pressed="false">Ceremony</button><button id="mD" aria-pressed="true">Dinner</button><a class="pl" href="plain/">Plain</a></div></div></div>
 <div id="bot">
-<div id="hud"><div><div id="joy" aria-label="Move"><div id="knob"></div></div><div class="lift"><button data-lift="1" aria-label="Raise the camera">Up<kbd>E</kbd></button><button data-lift="-1" aria-label="Lower the camera">Down<kbd>Q</kbd></button><button data-ghost aria-pressed="true">Through walls<kbd>G</kbd></button></div><p id="keys"></p></div><svg id="map" viewBox="-14.8 -17.2 24.8 28.4" role="img" aria-label="Floor plan. Tap to jump."></svg></div>
+<div id="hud"><div><div id="joy" aria-label="Move"><div id="knob"></div></div><div class="lift"><button data-lift="1" aria-label="Raise the camera">Up<kbd>E</kbd></button><button data-lift="-1" aria-label="Lower the camera">Down<kbd>Q</kbd></button><button data-ghost aria-pressed="true">Through walls<kbd>G</kbd></button></div><p id="keys"></p></div><svg id="map" viewBox="-14.8 -17.2 24.8 27.2" role="img" aria-label="Floor plan. Tap to jump."></svg></div>
 <div id="rooms"></div></div>
 <div id="msg">Opening the doors</div>
-<script src="/3d/engine/three.min.js?v=ccabb6c3"></script>
-<script src="/3d/engine/pgen.js?v=fb71656f"></script>
+<script>window.VERS={'dinner': '98a566db', 'cere': 'f973f00c', 'signs': '13c98894'}</script><script src="/3d/engine/three.min.js?v=ccabb6c3"></script>
+<script src="/3d/engine/pgen.js?v=69ef3285"></script>
 <script src="/3d/engine/walk-ui.js?v=13b7ce45"></script>
-<script src="brewery.js?v=dbc827a2"></script>
+<script src="brewery.js?v=7afb82ab"></script>
 </body>
 </html>
