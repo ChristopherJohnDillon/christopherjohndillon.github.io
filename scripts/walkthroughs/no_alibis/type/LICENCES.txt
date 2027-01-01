@@ -1,0 +1,16 @@
+Typefaces used on the book jackets, cut down to the letters needed.
+playfair-display: SIL Open Font License 1.1 (@fontsource/playfair-display)
+bebas-neue: SIL Open Font License 1.1 (@fontsource/bebas-neue)
+libre-baskerville: SIL Open Font License 1.1 (@fontsource/libre-baskerville)
+abril-fatface: SIL Open Font License 1.1 (@fontsource/abril-fatface)
+special-elite: Apache License (@fontsource/special-elite)
+josefin-sans: SIL Open Font License 1.1 (@fontsource/josefin-sans)
+league-gothic: SIL Open Font License 1.1 (@fontsource/league-gothic)
+cormorant-garamond: SIL Open Font License 1.1 (@fontsource/cormorant-garamond)
+staatliches: SIL Open Font License 1.1 (@fontsource/staatliches)
+oswald: SIL Open Font License 1.1 (@fontsource/oswald)
+dm-serif-display: SIL Open Font License 1.1 (@fontsource/dm-serif-display)
+fredoka: SIL Open Font License 1.1 (@fontsource/fredoka)
+lobster: SIL Open Font License 1.1 (@fontsource/lobster)
+caveat: SIL Open Font License 1.1 (@fontsource/caveat)
+archivo: SIL Open Font License 1.1
