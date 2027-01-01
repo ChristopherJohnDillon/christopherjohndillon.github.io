@@ -35,11 +35,12 @@ h1{font-size:17px;font-weight:750;line-height:1.1;margin:0 0 3px}
 @media(max-width:430px){#ttl{max-width:142px}}
 .lift{display:grid;gap:8px;pointer-events:auto}#hud>div:first-child{display:flex;align-items:flex-end;gap:10px}.lift button{white-space:nowrap}.lift [data-ghost][aria-pressed=true]{background:#ff4f00;color:#0a1f44}.lift kbd{font:inherit;opacity:.7;margin-left:7px}@media(pointer:fine){.lift{grid-auto-flow:column}}@media(pointer:coarse){.lift kbd{display:none}}@media(max-width:900px) and (pointer:fine){#keys{display:none}}
 #ttl{pointer-events:auto}#ttl #credit{font-size:11px;opacity:.85;margin-top:3px}#credit a{color:inherit}
+#all{display:block;margin:-9px -13px 0;padding:11px 13px 6px;font-size:14px;line-height:1.3;color:var(--soft);text-decoration:none}#all:hover{color:#fff}#all:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Walkable 3D model of the house and street"></canvas>
-<div id="top"><div id="ttl"><h1>74 Sandymount Street</h1><p id="where">Rebuilt from memory and old photos</p><p id="credit">Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p></div>
+<div id="top"><div id="ttl"><a id="all" href="/3d/">&larr; All models</a><h1>74 Sandymount Street</h1><p id="where">Rebuilt from memory and old photos</p><p id="credit">Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p></div>
 <div id="side"><div class="seg"><button id="bX" aria-pressed="false">Outside</button><button id="bO" aria-pressed="false">Cutaway</button><button id="bW" aria-pressed="true">Walk</button></div><button id="night" aria-pressed="false">Evening</button><button id="wasps" aria-pressed="false">Wasp mode</button><button id="hedge" aria-pressed="false">Crazy hedge</button></div></div>
 <div id="bot">
 <div id="hud"><div><div id="joy" aria-label="Move"><div id="knob"></div></div><div class="lift"><button data-lift="1" aria-label="Raise the camera">Up<kbd>E</kbd></button><button data-lift="-1" aria-label="Lower the camera">Down<kbd>Q</kbd></button><button data-ghost aria-pressed="true">Through walls<kbd>G</kbd></button></div><p id="keys"></p></div><svg id="map" viewBox="-1.8 -14.8 8.6 18.6" role="img" aria-label="Floor plan. Tap to jump."></svg></div>

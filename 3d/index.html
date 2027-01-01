@@ -1,0 +1,75 @@
+---
+layout: default
+title: 3D models
+description: Places rebuilt in 3D to walk around in.
+robots: noindex
+sitemap: false
+# To swap a placeholder for a finished model, give it a url and an image (1200 x 630). It then moves up to the built ones.
+models:
+  - name: 74 Sandymount Street
+    note: Rebuilt from memory and old photos
+    url: /sandymount/
+    image: /3d/sandymount.jpg
+  - name: Medical Photography, Altnagelvin
+    note: The old department, around 2009
+    url: /altnagelvin/
+    image: /altnagelvin/preview.jpg
+  - name: Walled City Brewery
+    note: During our wedding, 12 January 2025
+    plot: 101,37 170,77 139,95 70,55
+  - name: QUB physics building
+    plot: 120,30 182,66 154,82 120,62 86,82 58,66
+  - name: Amber's French apartment
+    plot: 120,48 157,70 126,88 89,66
+  - name: Sycamore 5
+    plot: 136,39 167,57 104,93 73,75
+---
+<style>
+.models h1 { font-family: var(--f-display); font-size: 2.2rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.5rem; }
+.models > p { color: var(--read); font-size: 0.9rem; margin-bottom: 2rem; }
+.models .section-label { margin-top: 2.5rem; }
+.model-grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
+.model-grid a { display: block; color: inherit; }
+.model-pic { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; background: var(--deep); border: 1px solid var(--rule-strong); border-radius: 4px; }
+.model-grid a:hover .model-pic, .model-grid a:focus-visible .model-pic { border-color: var(--nanoflare); }
+.model-grid a:focus-visible { outline: 2px solid var(--nanoflare); outline-offset: 6px; border-radius: 2px; }
+.model-name { display: block; font-family: var(--f-display); font-size: 1.05rem; font-weight: 500; line-height: 1.3; margin-top: 0.7rem; overflow-wrap: break-word; }
+.model-grid a:hover .model-name { color: var(--flare-hot); }
+.model-note { display: block; font-size: 0.75rem; line-height: 1.5; color: var(--mute); margin-top: 0.2rem; }
+.model-plot { border-style: dashed; }
+.model-plot .ground { stroke: var(--rule-strong); stroke-width: 0.6; }
+.model-plot .string { stroke: var(--nanoflare); stroke-width: 1.2; stroke-dasharray: 4 3; fill: rgba(255,79,0,0.07); }
+.model-plot .peg { stroke: var(--instrument); stroke-width: 1.8; stroke-linecap: round; }
+.is-planned .model-name { font-size: 0.95rem; color: var(--read); }
+@media (max-width: 640px) { .is-built { grid-template-columns: minmax(0, 1fr); } .is-planned { gap: 1.5rem 1rem; } }
+</style>
+
+<section class="models">
+  <h1>3D models</h1>
+  <p>Places rebuilt to walk around in.</p>
+
+  <ul class="model-grid is-built">
+    {% for m in page.models %}{% if m.url %}
+    <li><a href="{{ m.url | relative_url }}">
+      <img class="model-pic" src="{{ m.image | relative_url }}" width="1200" height="630" alt="" />
+      <span class="model-name">{{ m.name }}</span>
+      {% if m.note %}<span class="model-note">{{ m.note }}</span>{% endif %}
+    </a></li>
+    {% endif %}{% endfor %}
+  </ul>
+
+  <h2 class="section-label">Not built yet</h2>
+  <ul class="model-grid is-planned">
+    {% for m in page.models %}{% unless m.url %}
+    <li>
+      <svg class="model-pic model-plot" viewBox="0 0 240 126" fill="none" aria-hidden="true">
+        <path class="ground" d="M120 12L26 66M120 12L214 66M136 21L42 75M104 21L198 75M151 30L58 84M89 30L182 84M167 39L73 93M73 39L167 93M182 48L89 102M58 48L151 102M198 57L104 111M42 57L136 111M214 66L120 120M26 66L120 120" />
+        <polygon class="string" points="{{ m.plot }}" />
+        {% assign pegs = m.plot | split: " " %}{% for p in pegs %}{% assign xy = p | split: "," %}<path class="peg" d="M{{ xy[0] }} {{ xy[1] }}v-8" />{% endfor %}
+      </svg>
+      <span class="model-name">{{ m.name }}</span>
+      {% if m.note %}<span class="model-note">{{ m.note }}</span>{% endif %}
+    </li>
+    {% endunless %}{% endfor %}
+  </ul>
+</section>

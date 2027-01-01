@@ -8,11 +8,12 @@
 <style>
 /*CSS*/
 #ttl{pointer-events:auto}#ttl #credit{font-size:11px;opacity:.85;margin-top:3px}#credit a{color:inherit}
+#all{display:block;margin:-9px -13px 0;padding:11px 13px 6px;font-size:14px;line-height:1.3;color:var(--soft);text-decoration:none}#all:hover{color:#fff}#all:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Walkable 3D model of the house and street"></canvas>
-<div id="top"><div id="ttl"><h1>74 Sandymount Street</h1><p id="where">Rebuilt from memory and old photos</p><p id="credit">Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p></div>
+<div id="top"><div id="ttl"><a id="all" href="/3d/">&larr; All models</a><h1>74 Sandymount Street</h1><p id="where">Rebuilt from memory and old photos</p><p id="credit">Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p></div>
 <div id="side"><div class="seg"><button id="bX" aria-pressed="false">Outside</button><button id="bO" aria-pressed="false">Cutaway</button><button id="bW" aria-pressed="true">Walk</button></div><button id="night" aria-pressed="false">Evening</button><button id="wasps" aria-pressed="false">Wasp mode</button><button id="hedge" aria-pressed="false">Crazy hedge</button></div></div>
 <div id="bot">
 <div id="hud"><div><div id="joy" aria-label="Move"><div id="knob"></div></div><!--LIFT--><p id="keys"></p></div><svg id="map" viewBox="-1.8 -14.8 8.6 18.6" role="img" aria-label="Floor plan. Tap to jump."></svg></div>
