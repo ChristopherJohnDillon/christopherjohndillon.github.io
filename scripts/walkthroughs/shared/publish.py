@@ -15,4 +15,4 @@ if __name__ == "__main__":
     """Changed the engine? Run this and every model picks it up."""
     import runpy
     publish(); retag(ROOT / "altnagelvin/index.html")
-    for b in ("74_sandymount/walk", "walled_city_brewery", "no_alibis"): runpy.run_path(str(S.parent / b / "build.py"))
+    for b in ("74_sandymount/walk", "walled_city_brewery", "no_alibis", "car"): runpy.run_path(str(S.parent / b / "build.py"))
