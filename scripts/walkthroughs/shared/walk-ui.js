@@ -2,7 +2,6 @@
 const WalkUI = {
   help: 'WASD to walk, arrows or drag to look, Shift to hurry, R for normal height',
   liftButtons: '<div class="lift"><button data-lift="1" aria-label="Raise the camera">Up<kbd>E</kbd></button><button data-lift="-1" aria-label="Lower the camera">Down<kbd>Q</kbd></button><button data-ghost aria-pressed="true">Through walls<kbd>G</kbd></button></div>',
-  liftCss: '.lift{display:grid;gap:8px;pointer-events:auto}#hud>div:first-child{display:flex;align-items:flex-end;gap:10px}.lift button{white-space:nowrap}.lift [data-ghost][aria-pressed=true]{background:#ff4f00;color:#0a1f44}.lift kbd{font:inherit;opacity:.7;margin-left:7px}@media(pointer:fine){.lift{grid-auto-flow:column}}@media(pointer:coarse){.lift kbd{display:none}}@media(max-width:900px) and (pointer:fine){#keys{display:none}}',
   controls({ joy, knob, active, start, onInput = () => {} }) {
     let ghost = true; const flip = () => { ghost = !ghost; for (const b of document.querySelectorAll('[data-ghost]')) b.setAttribute('aria-pressed', ghost); onInput(); };
     const map = { KeyW: 'f', KeyS: 'b', KeyA: 'l', KeyD: 'r', ArrowLeft: 'tl', ArrowRight: 'tr', ArrowUp: 'pu', ArrowDown: 'pd', KeyE: 'up', KeyQ: 'dn', KeyR: 'reset', ShiftLeft: 'run', ShiftRight: 'run' };
@@ -23,4 +22,15 @@ const WalkUI = {
       return { f: (k.f | 0) - (k.b | 0) - j.y, s: (k.r | 0) - (k.l | 0) + j.x * .8, run: !!k.run, turned: !!(t || p) || P.lift !== was };
     } };
   },
+  /* drag to look or orbit, pinch or scroll to zoom. o: canvas, walking(), walk = {yaw, pitch}, orbit() = {a, p, z}, low() = lowest angle, zoom = [near, far], moved() */
+  look(o) { const pt = new Map(), C = (v, a, b) => Math.max(a, Math.min(b, v)), c = o.canvas, zoom = k => { const O = o.orbit(); O.z = C(O.z * k, ...o.zoom); o.moved(); }; let pinch = 0;
+    c.addEventListener('pointerdown', e => { c.setPointerCapture(e.pointerId); pt.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; });
+    c.addEventListener('pointermove', e => { const q = pt.get(e.pointerId); if (!q) return; const dx = e.clientX - q[0], dy = e.clientY - q[1]; q[0] = e.clientX; q[1] = e.clientY;
+      if (o.walking()) { o.dragged && Math.abs(dx) + Math.abs(dy) > 1 && o.dragged(); o.walk.yaw += dx * .0052; o.walk.pitch = C(o.walk.pitch + dy * .0045, -1.45, 1.45); }
+      else if (pt.size > 1) { const [a, b] = [...pt.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom(pinch / d); pinch = d; }
+      else { const O = o.orbit(); O.a -= dx * .006; O.p = C(O.p + dy * .005, o.low(), 1.5); } o.moved(); });
+    for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, e => { pt.delete(e.pointerId); pinch = 0; });
+    c.addEventListener('wheel', e => { e.preventDefault(); if (!o.walking()) zoom(Math.exp(e.deltaY * .001)); }, { passive: false }); },
+  /* picture quality: start sharp, and draw fewer pixels if the phone struggles. Call tick(ms since last frame) after each drawn frame */
+  quality(size, touch = matchMedia('(pointer: coarse)').matches) { let slow = 0; const q = { dpr: Math.min(devicePixelRatio || 1, touch ? 1.6 : 2), rest() { slow = 0; }, tick(gap) { slow = gap > 25 && gap < 200 ? slow + 1 : Math.max(0, slow - 1); if (slow > 42 && q.dpr > .85) { q.dpr *= .84; slow = 0; size(); } } }; return q; },
 };

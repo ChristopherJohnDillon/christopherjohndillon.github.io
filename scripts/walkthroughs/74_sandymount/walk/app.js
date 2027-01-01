@@ -30,11 +30,7 @@ let mapL = -1; function drawMap(l) { if (l === mapL) return; mapL = l; const z =
 $('map').onclick = e => { const q = new DOMPoint(e.clientX, e.clientY).matrixTransform($('map').getScreenCTM().inverse()); Object.assign(P, { x: q.x, y: -q.y, z: [0, -q.y > 8.3 ? LOW : F1, F2][mapL], lift: 0 }); collide(P); P.z = ground(P); };
 /* input */
 const ctl = WalkUI.controls({ joy: $('joy'), knob: $('knob'), active: () => mode === 'walk', start: () => setMode('walk') }); $('keys').textContent = WalkUI.help;
-const pt = new Map(), c = $('c'); let pinch = 0;
-c.onpointerdown = e => { c.setPointerCapture(e.pointerId); pt.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; };
-c.onpointermove = e => { const q = pt.get(e.pointerId); if (!q) return; const dx = e.clientX - q[0], dy = e.clientY - q[1]; q[0] = e.clientX; q[1] = e.clientY; if (mode === 'walk') { P.yaw += dx * .0052; P.pitch = clamp(P.pitch + dy * .0045, -1.45, 1.45); } else if (pt.size > 1) { const [a, b] = [...pt.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) orbit.z = clamp(orbit.z * pinch / d, .4, 2); pinch = d; } else { orbit.a -= dx * .006; orbit.p = clamp(orbit.p + dy * .005, .04, 1.5); } };
-for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, e => { pt.delete(e.pointerId); pinch = 0; });
-c.addEventListener('wheel', e => { e.preventDefault(); if (mode !== 'walk') orbit.z = clamp(orbit.z * Math.exp(e.deltaY * .001), .4, 2); }, { passive: false });
+WalkUI.look({ canvas: $('c'), walking: () => mode === 'walk', walk: P, orbit: () => orbit, low: () => .04, zoom: [.4, 2], moved: () => {} });
 addEventListener('keydown', e => { if (e.code === 'KeyN' && !e.metaKey && !e.ctrlKey) setNight(!night); });
 /* lamps follow you: the nearest few are lit and cast shadows */
 function lamps(dt) { const lit = mode === 'walk' ? (night ? 7 : 3.2) : mode === 'cut' ? 5 : 0, at0 = mode === 'cut' ? { x: 1.9, y: 4.5, z: [0, F1, F2][floor] } : P, near = LAMPS.map((l, i) => [Math.hypot(l[0] - at0.x, l[1] - at0.y) + 3 * Math.abs(l[2] - at0.z - 1.8), i]).sort((a, b) => a[0] - b[0]).slice(0, pool.length).map(q => q[1]), taken = pool.map(l => l.userData.k);
@@ -57,15 +53,15 @@ function tick(dt) {
   let moved = false; for (const d of doors) { const want = mode === 'cut' ? d.o : Math.hypot(d.x - P.x, d.y - P.y) < 1.25 && Math.abs(d.z - P.z) < .8 && P.lift < 2 && mode === 'walk' ? d.o : d.c; if (Math.abs(want - d.a) > .003) { d.a += (want - d.a) * Math.min(1, dt * 6); d.p.rotation.y = d.a; moved = true; } } if (moved) shade(...pool, ...(P.y < 1.5 || P.y > 10.5 ? [sun] : []));
   lamps(dt);
 }
-let dpr = Math.min(devicePixelRatio || 1, touch ? 1.5 : 2); function size() { ren.setPixelRatio(dpr); ren.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = mode !== 'walk' ? 42 : innerWidth < innerHeight ? 80 : 70; cam.updateProjectionMatrix(); } addEventListener('resize', size);
+const Q = WalkUI.quality(() => size()); function size() { ren.setPixelRatio(Q.dpr); ren.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = mode !== 'walk' ? 42 : innerWidth < innerHeight ? 80 : 70; cam.updateProjectionMatrix(); } addEventListener('resize', size);
 /* fewer draw calls: everything outside that never moves is joined up by material */
 function join(root) { const by = new Map(); root.updateMatrixWorld(true); root.traverse(m => { if (m.isMesh && !m.isInstancedMesh && m !== sky && !Array.isArray(m.material) && !m.material.map && !m.material.normalMap) { const k = m.material.uuid + m.castShadow; if (!by.has(k)) by.set(k, []); by.get(k).push(m); } });
   for (const l of by.values()) { if (l.length < 2) continue; const p = [], n = []; for (const m of l) { let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); g.applyMatrix4(m.matrixWorld); for (const v of g.attributes.position.array) p.push(v); for (const v of g.attributes.normal.array) n.push(v); m.parent.remove(m); m.geometry.dispose(); } const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T3.Float32BufferAttribute(n, 3)); const o = new T3.Mesh(g, l[0].material); o.castShadow = l[0].castShadow; o.receiveShadow = true; root.add(o); } }
-let last = 0, sig = '', still = 0, drawn = 0, slow = 0;
+let last = 0, sig = '', still = 0, drawn = 0;
 function frame(t) { const gap = t - last, dt = Math.min(.05, gap / 1000); last = t; tick(dt); const buzz = FUN.step(dt, P, mode); const p = cam.position, r = cam.quaternion;
   const s = [p.x, p.y, p.z, r.x, r.y, r.z, r.w, ren.toneMappingExposure, hemi.intensity, clip.constant, ...pool.map(l => l.intensity)].map(v => Math.round(v * 2000)).join() + gloom.toFixed(3) + buzz + FUN.hedge + mode + night + ren.domElement.width + 'x' + ren.domElement.height;
   if (s !== sig || ren.shadowMap.needsUpdate) { sig = s; still = 0; } else if (++still > 2) return; /* nothing changed: draw nothing */
-  ren.render(scene, cam); drawn++; if (still) return; slow = gap > 24 && gap < 200 ? slow + 1 : Math.max(0, slow - 1); if (slow > 40 && dpr > .8) { dpr *= .82; slow = 0; size(); } } /* struggling: draw fewer pixels */
+  ren.render(scene, cam); drawn++; if (still) return; Q.tick(gap); }
 /* Shade held in a small 3D grid: how crowded each 10 cm of the house is. One lookup gives soft dark corners and contact under furniture. */
 function crowding() { const o = [-.7, -.5, -13.1], n = [54, 100, 146], c = .1, a = new Float32Array(n[0] * n[1] * n[2]), p = [0, 0, 0]; scene.updateMatrixWorld(true);
   scene.traverse(m => { if (!m.isMesh || m.isInstancedMesh || m === sky || m.material.transparent || doors.some(d => { let q = m; while (q) { if (q === d.p) return true; q = q.parent; } return false; })) return; const g = m.geometry, P = g.attributes.position, I = g.index, N = I ? I.count : P.count, A = new T3.Vector3(), B = new T3.Vector3(), C = new T3.Vector3(), at = (v, i) => v.fromBufferAttribute(P, I ? I.getX(i) : i).applyMatrix4(m.matrixWorld);
