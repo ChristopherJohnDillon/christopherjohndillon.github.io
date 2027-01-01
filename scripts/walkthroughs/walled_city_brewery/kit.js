@@ -81,6 +81,6 @@ const pipe = (pts, r, n = 40, k = 6, closed = false) => new T3.TubeGeometry(new 
 const ATLAS = 1536; let SCALE = 1;
 function pack() { for (const p of PROBES.values()) { p.c = [0, 1, 2, 3, 4, 5].map(() => { charts.push({ w: .05, h: .05, d: 20, probe: 1 }); return charts.length - 1; }); }
   const fit = () => { for (const c of charts) { c.W = Math.max(2, Math.min(ATLAS - 4, Math.round(c.w * c.d * SCALE) + 1)); c.H = Math.max(2, Math.min(ATLAS - 4, Math.round(c.h * c.d * SCALE) + 1)); c.turn = c.H > c.W; if (c.turn) [c.W, c.H] = [c.H, c.W]; } const l = charts.slice().sort((a, b) => b.H - a.H || b.W - a.W); let x = 1, y = 1, h = 0; for (const c of l) { if (x + c.W + 2 > ATLAS) { x = 1; y += h + 2; h = 0; } c.x = x; c.y = y; x += c.W + 2; h = Math.max(h, c.H); if (y + h + 1 > ATLAS) return false; } pack.used = (y + h) / ATLAS; return true; };
-  while (!fit()) SCALE *= .96; }
+  while (!fit()) { SCALE *= .96; if (SCALE < .08) throw Error('too many faces for the lightmap: ' + charts.length + ', probes ' + PROBES.size); } }
 /* pad .5 = through texel centres (drawing); 0 = whole texels (baking) */
 const chartUV = (c, a, b, pad) => { if (c.turn) [a, b] = [b, a]; return [(c.x + pad + a * (c.W - 2 * pad)) / ATLAS, (c.y + pad + b * (c.H - 2 * pad)) / ATLAS]; };

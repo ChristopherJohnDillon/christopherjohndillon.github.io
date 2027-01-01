@@ -2,9 +2,9 @@
 After moving anything, run bake.py again: the light is baked from exactly this geometry."""
 import sys, hashlib
 from pathlib import Path
-H = Path(__file__).parent; sys.path.insert(0, str(H.parent / "shared")); import publish as P
+H = Path(__file__).resolve().parent; sys.path.insert(0, str(H.parent / "shared")); import publish as P
 P.publish(); ui = (P.S / "walk-ui.js").read_text(); import re
-F = ["kit.js", "props.js", "taproom.js", "wedding.js", "restaurant.js", "square.js", "app.js", "main.js"]
+F = ["kit.js", "props.js", "taproom.js", "wedding.js", "restaurant.js", "square.js", "doors.js", "app.js", "main.js"]
 def cut(s, plain):
     """W< >W belongs to the wedding, P< >P to the plain version the brewery can have. Each page only ever contains its own."""
     for o, c in (("/\\*", "\\*/"), ("<!--", "-->")):

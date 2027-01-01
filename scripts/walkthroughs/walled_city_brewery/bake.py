@@ -1,9 +1,10 @@
 """Bake the light. Needs Blender as a Python module (pip install bpy) and Playwright.
+   SITE=no-alibis python3 bake.py ... does the same for another model built on this kit.
    python3 bake.py dump            - read the geometry and lamps out of the page
    python3 bake.py light dinner 64 [plain] - trace it, write ../../../walled-city-brewery/light-dinner.webp"""
 import sys, json, math, os
 from pathlib import Path
-H = Path(__file__).parent; PLAIN = "plain" in sys.argv; OUT = H.parents[2] / "walled-city-brewery" / ("plain" if PLAIN else ""); TMP = Path(os.environ.get("BAKE_TMP", "/tmp/wcb")) / ("plain" if PLAIN else "wed"); TMP.mkdir(exist_ok=True, parents=True)
+H = Path(__file__).parent; PLAIN = "plain" in sys.argv; SITE = os.environ.get("SITE", "walled-city-brewery"); OUT = H.parents[2] / SITE / ("plain" if PLAIN else ""); TMP = Path(os.environ.get("BAKE_TMP", "/tmp/wcb")) / (SITE + ("-plain" if PLAIN else "")); TMP.mkdir(exist_ok=True, parents=True)
 def dump():
     import http.server, threading, functools
     from playwright.sync_api import sync_playwright
@@ -12,7 +13,7 @@ def dump():
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 8131), functools.partial(Q, directory=str(H.parents[2]))); threading.Thread(target=srv.serve_forever, daemon=True).start()
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]); g = b.new_page(); g.on("pageerror", lambda e: print("PAGE ERROR", e)); g.on("console", lambda m: m.type == "error" and print("console", m.text[:400]))
-        g.add_init_script("window.NOBAKE=1"); g.goto("http://127.0.0.1:8131/walled-city-brewery/" + ("plain/" if PLAIN else "")); g.wait_for_function("window.bakeData", timeout=60000); d = g.evaluate("bakeData()"); print(g.evaluate("({charts:charts.length,scale:SCALE,used:pack.used,copies:COPIES.length,probes:PROBES.size,lights:LIGHTS.length,verts:[...buf.values()].reduce((s,b)=>s+b.c.length,0)})")); b.close()
+        g.add_init_script("window.NOBAKE=1"); g.goto(f"http://127.0.0.1:8131/{SITE}/" + ("plain/" if PLAIN else "")); g.wait_for_function("window.bakeData", timeout=60000); d = g.evaluate("bakeData()"); print(g.evaluate("({charts:charts.length,scale:SCALE,used:pack.used,copies:COPIES.length,probes:PROBES.size,lights:LIGHTS.length,verts:[...buf.values()].reduce((s,b)=>s+b.c.length,0)})")); b.close()
     (TMP / "scene.json").write_text(json.dumps(d))
 def light(mom, spp):
     import bpy, numpy as np
