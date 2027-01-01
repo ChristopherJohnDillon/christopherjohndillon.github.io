@@ -1,0 +1,1 @@
+chalk.woff2: Patrick Hand SC, SIL Open Font License 1.1, cut down to capitals and figures.

@@ -1,6 +1,6 @@
-/* Shared walkthrough controls, used by every house. Keys: WASD move, arrows turn the camera, E / Q raise and lower it, R resets height, Shift hurries, G switches walls on and off. */
+/* Shared walkthrough controls, used by every house. Keys: WASD move, arrows turn the camera, E / Q raise and lower it, R resets height, Shift hurries, G switches walls on and off, H hides the buttons. */
 const WalkUI = {
-  help: 'WASD to walk, arrows or drag to look, Shift to hurry, R for normal height',
+  help: 'WASD to walk, arrows or drag to look, Shift to hurry, R for normal height, H to hide the buttons',
   liftButtons: '<div class="lift"><button data-lift="1" aria-label="Raise the camera">Up<kbd>E</kbd></button><button data-lift="-1" aria-label="Lower the camera">Down<kbd>Q</kbd></button><button data-ghost aria-pressed="true">Through walls<kbd>G</kbd></button></div>',
   controls({ joy, knob, active, start, onInput = () => {} }) {
     let ghost = true; const flip = () => { ghost = !ghost; for (const b of document.querySelectorAll('[data-ghost]')) b.setAttribute('aria-pressed', ghost); onInput(); };
@@ -31,6 +31,11 @@ const WalkUI = {
       else { const O = o.orbit(); O.a -= dx * .006; O.p = C(O.p + dy * .005, o.low(), 1.5); } o.moved(); });
     for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, e => { pt.delete(e.pointerId); pinch = 0; });
     c.addEventListener('wheel', e => { e.preventDefault(); if (!o.walking()) zoom(Math.exp(e.deltaY * .001)); }, { passive: false }); },
+  /* hides every button so the picture fills the screen. The eye stays, faintly; the thumb pad still works where it was, unseen until touched */
+  bare() { const home = document.getElementById('side') || document.getElementById('top'); if (!home || document.getElementById('bare')) return; const b = document.createElement('button'), tip = document.createElement('p'), R = document.documentElement; b.id = 'bare'; tip.id = 'baretip'; tip.textContent = 'Drag to look. Your thumb still walks, bottom left. Tap the eye for the buttons.'; document.body.append(tip);
+    const set = on => { R.classList.toggle('bare', on); b.setAttribute('aria-label', on ? 'Show the buttons' : 'Hide the buttons'); b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/>' + (on ? '' : '<path d="M4 20 20 4"/>') + '</svg><span>Hide</span>'; clearTimeout(b.t); tip.classList.toggle('on', on); if (on) b.t = setTimeout(() => tip.classList.remove('on'), 3800); };
+    b.addEventListener('click', () => { set(!R.classList.contains('bare')); b.blur(); }); addEventListener('keydown', e => { if (e.code === 'KeyH' && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) set(!R.classList.contains('bare')); }); set(false); home.append(b); },
   /* picture quality: start sharp, and draw fewer pixels if the phone struggles. Call tick(ms since last frame) after each drawn frame */
   quality(size, touch = matchMedia('(pointer: coarse)').matches) { let slow = 0; const q = { dpr: Math.min(devicePixelRatio || 1, touch ? 1.6 : 2), rest() { slow = 0; }, tick(gap) { slow = gap > 25 && gap < 200 ? slow + 1 : Math.max(0, slow - 1); if (slow > 42 && q.dpr > .85) { q.dpr *= .84; slow = 0; size(); } } }; return q; },
 };
+WalkUI.bare();

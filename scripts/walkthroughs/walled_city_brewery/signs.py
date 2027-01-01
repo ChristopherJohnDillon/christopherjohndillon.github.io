@@ -1,5 +1,5 @@
 """Draw every sign, board and cut-out once, into ../../../walled-city-brewery/signs.webp, and its positions into signs.json"""
-import json, sys
+import math, json, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 H = Path(__file__).parent; OUT = Path(sys.argv[1]); F = Path(sys.argv[2])
@@ -11,6 +11,19 @@ def board(rows):
     """Scrabble-tile rails, as photographed. None leaves a rail empty."""
     tile = lambda t: f'<b style="background:#f3efe6;color:#4a4038;padding:0 5px;font:600 17px/25px Archivo;letter-spacing:3.4px;white-space:nowrap">{t}</b>'
     return '<div style="position:absolute;inset:0;display:grid;grid-template-rows:repeat(5,1fr);padding:2px">' + ''.join('<div style="display:flex;gap:7px;align-items:flex-end;border-bottom:7px solid #6d5a45;box-shadow:inset 0 -4px #2a1d12">' + (''.join(tile(w) for w in r[0].split()) + '<span style="margin-left:auto"></span>' + ''.join(tile(w) for w in r[1].split()) if r else '') + '</div>' for r in rows) + '</div>'
+def pint():
+    """our own painted pint: a gold line drawing with barley, a climbing hop and the town's name"""
+    r = random.Random(5); g = '#c9a457'; o = f'<svg width="400" height="1000" style="position:absolute;inset:0" fill="none" stroke="{g}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M34 120L72 968Q74 986 92 986H308Q326 986 328 968L366 120"/><path d="M84 940H316" stroke-width="7"/><path d="M26 118Q16 66 70 66Q84 22 140 38Q182 4 232 34Q286 14 318 58Q382 58 374 118Q352 146 322 126Q296 156 262 130Q226 160 190 132Q152 160 120 130Q86 156 62 128Q40 140 26 118Z" fill="{g}"/>'
+    vine = lambda t: (200 + 62 * math.sin(t * 7.2), 905 - t * 690)
+    o += '<path d="M' + 'L'.join('%.0f %.0f' % vine(i / 60) for i in range(61)) + '" stroke-width="8"/>'
+    for k in range(7):
+        x, y = vine(.08 + k * .135); d = 1 if k % 2 else -1
+        o += f'<g transform="translate({x + d * 46:.0f} {y - 8:.0f}) rotate({d * 14})" stroke-width="7">' + ''.join(f'<path d="M{-24 + q * 3} {q * 15}Q0 {q * 15 + 26} {24 - q * 3} {q * 15}Q{12 - q} {q * 15 - 10} 0 {q * 15}Q{-12 + q} {q * 15 - 10} {-24 + q * 3} {q * 15}Z" {"fill=" + chr(34) + g + chr(34) if (k + q) % 3 == 0 else ""}/>' for q in range(4)) + f'<path d="M0 -6Q{-d * 20} -18 {-d * 40} 2"/></g>'
+        o += f'<path d="M{x:.0f} {y:.0f}q{-d * 26} -34 {-d * 62} -20q-4 30 {d * 20} 34q{d * 20} 6 {d * 42} -14Z" stroke-width="7"/>'
+    for cx, lean in ((98, -5), (302, 5)):
+        o += f'<g transform="rotate({lean} {cx} 560)" stroke-width="7"><path d="M{cx} 900V300"/>' + ''.join(f'<path d="M{cx} {300 + q * 26}q{d * 20} -6 {d * 17} -30q{-d * 19} 4 {-d * 17} 30M{cx + d * 17} {270 + q * 26}l{d * 9} -40" />' for q in range(8) for d in (-1, 1)) + '</g>'
+    for _ in range(14): o += f'<circle cx="{r.randint(86, 314)}" cy="{r.randint(180, 900)}" r="{r.choice([3, 4, 6])}" stroke-width="6"/>'
+    return o + '</svg>'
 def lattice(lines, flip, w, h):
     o = []; s = 46
     import math
@@ -45,7 +58,7 @@ html = {
  'lattice1': lattice([('PERFECT FOR GIN LOVERS',0),('CURIOUS IMBIBERS',3)],0,600,800), 'lattice2': lattice([('HE IS A WISE MAN',-1),('WHO INVENTED BEER',2)],1,600,800),
  'exit': '<svg width="300" height="170" style="position:absolute;inset:0;background:#0fae76"><g fill="#f2fff9"><rect x="176" y="26" width="76" height="118"/><circle cx="92" cy="38" r="13"/><path d="M78 56h34l26 24-9 10-22-18-6 26 24 18-8 34h-14l5-26-26-16-14 20-34 6-2-13 27-7 12-38-16 9-8 18-12-5 11-25z"/></g></svg>',
  'cert': '<div style="position:absolute;inset:0;background:#b08d4c"></div><div style="position:absolute;inset:20px;background:#f0eadb;color:#40372c;text-align:center;font:600 24px/30px Oswald;padding-top:46px">WINNER<br><span style="font:400 15px/24px Archivo">Best Gastropub</span><div style="width:60px;height:60px;border:3px solid #b08d4c;border-radius:50%;margin:38px auto"></div></div>',
- 'pint': '<svg width="400" height="1000" style="position:absolute;inset:0"><defs><clipPath id="g"><path d="M20 10H380L336 980H64Z"/></clipPath></defs><g clip-path="url(#g)" fill="#c9a24c"><path d="M0 0H400V130Q300 170 200 140T0 150Z"/><g font-family="Anton" text-anchor="middle">' + ''.join(f'<text x="200" y="{y}" font-size="{z}" textLength="{w}" lengthAdjust="spacingAndGlyphs">{t}</text>' for t,y,z,w in [('PALE ALE',248,92,312),('STOUT',356,100,300),('SAISON',452,84,296),('PORTER',556,96,288),('RED ALE',652,86,282),('SOUR',762,104,270),('AMBER',862,92,262),('IPA',964,96,230)]) + '</g></g></svg>',
+ 'pint': pint(),
  'photo1': crowd(3), 'photo2': crowd(8),
  'post': '<div style="position:absolute;inset:0;background:#b3140f;color:#e7c35a;text-align:center;font:600 50px/86px Archivo;letter-spacing:3px">POST BOX<div style="height:16px;background:#1b0503;margin:4px 40px"></div><div style="margin:26px 60px;background:#f4efe2;height:110px"></div></div>',
  'cardsign': '<div style="position:absolute;inset:0;background:#f7f4ec;color:#22356b;text-align:center;font:400 64px/92px Anton;padding-top:50px">AMBER<br>&amp; CHRIS</div>',

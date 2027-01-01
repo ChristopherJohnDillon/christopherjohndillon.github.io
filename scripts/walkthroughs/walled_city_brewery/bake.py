@@ -44,9 +44,9 @@ def light(mom, spp):
     from mathutils import Vector
     if d.get("sun") and mom == "cere":  # a low sun through the leaves; leaves and cars only cast shadows
         s = d["sun"]; L = bpy.data.lights.new("sun", "SUN"); L.energy = s["e"]; L.color = s["c"]; L.angle = math.radians(1.2); o = bpy.data.objects.new("sun", L); o.rotation_euler = Vector(s["dir"]).to_track_quat("-Z", "Y").to_euler(); sc.collection.objects.link(o); bg.inputs[0].default_value = (*s["sky"], 1); bg.inputs[1].default_value = s["skye"]
-    if d.get("sun"):
-        rg = np.random.default_rng(3); K = np.asarray(d["leaf"], "f4"); n = 46; c = np.repeat(K, n, 0); q = rg.normal(size=(len(c), 3)); q /= np.linalg.norm(q, axis=1, keepdims=True); c0 = c[:, :3] + q * (rg.uniform(.15, .68, (len(c), 1)) * c[:, 3:]); a = rg.normal(size=(len(c), 3)); a /= np.linalg.norm(a, axis=1, keepdims=True); b = np.cross(a, rg.normal(size=(len(c), 3))); b /= np.linalg.norm(b, axis=1, keepdims=True); a *= .085 * c[:, 3:]; b *= .06 * c[:, 3:]
-        T = np.concatenate([np.stack([c0 - a, c0 - b, c0 + a], 1), np.stack([c0 - a, c0 + a, c0 + b], 1)]).reshape(-1, 3); T = np.concatenate([T, np.asarray(d["cast"], "f4").reshape(-1, 3)]).astype("f4"); n = len(T) // 3; me = bpy.data.meshes.new("cast"); me.vertices.add(n * 3); me.vertices.foreach_set("co", T.ravel()); me.loops.add(n * 3); me.loops.foreach_set("vertex_index", np.arange(n * 3, dtype="i4")); me.polygons.add(n); me.polygons.foreach_set("loop_start", np.arange(0, n * 3, 3, dtype="i4")); me.update(calc_edges=True); m = bpy.data.materials.new("cast"); m.use_nodes = True; t = m.node_tree; t.nodes.clear(); e = t.nodes.new("ShaderNodeOutputMaterial"); f = t.nodes.new("ShaderNodeBsdfDiffuse"); f.inputs[0].default_value = (.07, .1, .04, 1); t.links.new(f.outputs[0], e.inputs[0]); me.materials.append(m); o = bpy.data.objects.new("cast", me); sc.collection.objects.link(o)
+    if d.get("cast"):
+        rg = np.random.default_rng(3); K = np.asarray(d["leaf"], "f4").reshape(-1, 4); n = 46; c = np.repeat(K, n, 0); q = rg.normal(size=(len(c), 3)); q /= np.linalg.norm(q, axis=1, keepdims=True); c0 = c[:, :3] + q * (rg.uniform(.15, .68, (len(c), 1)) * c[:, 3:]); a = rg.normal(size=(len(c), 3)); a /= np.linalg.norm(a, axis=1, keepdims=True); b = np.cross(a, rg.normal(size=(len(c), 3))); b /= np.linalg.norm(b, axis=1, keepdims=True); a *= .085 * c[:, 3:]; b *= .06 * c[:, 3:]
+        T = np.concatenate([np.stack([c0 - a, c0 - b, c0 + a], 1), np.stack([c0 - a, c0 + a, c0 + b], 1)]).reshape(-1, 3); T = np.concatenate([T, np.asarray(d["cast"]["both"] + d["cast"][mom], "f4").reshape(-1, 3)]).astype("f4"); n = len(T) // 3; me = bpy.data.meshes.new("cast"); me.vertices.add(n * 3); me.vertices.foreach_set("co", T.ravel()); me.loops.add(n * 3); me.loops.foreach_set("vertex_index", np.arange(n * 3, dtype="i4")); me.polygons.add(n); me.polygons.foreach_set("loop_start", np.arange(0, n * 3, 3, dtype="i4")); me.update(calc_edges=True); m = bpy.data.materials.new("cast"); m.use_nodes = True; t = m.node_tree; t.nodes.clear(); e = t.nodes.new("ShaderNodeOutputMaterial"); f = t.nodes.new("ShaderNodeBsdfDiffuse"); f.inputs[0].default_value = (.07, .1, .04, 1); t.links.new(f.outputs[0], e.inputs[0]); me.materials.append(m); o = bpy.data.objects.new("cast", me); sc.collection.objects.link(o)
         if d.get("books"):  # one plain box per book, so shelves and tables get their shadows
             K = np.asarray(d["books"], "f4").reshape(-1, 8, 3); Q = np.array([[0,1,3],[0,3,2],[4,6,7],[4,7,5],[0,4,5],[0,5,1],[2,3,7],[2,7,6],[0,2,6],[0,6,4],[1,5,7],[1,7,3]]); T = K[:, Q].reshape(-1, 3); n = len(T) // 3; me = bpy.data.meshes.new("books"); me.vertices.add(n * 3); me.vertices.foreach_set("co", T.ravel()); me.loops.add(n * 3); me.loops.foreach_set("vertex_index", np.arange(n * 3, dtype="i4")); me.polygons.add(n); me.polygons.foreach_set("loop_start", np.arange(0, n * 3, 3, dtype="i4")); me.update(calc_edges=True); m = bpy.data.materials.new("books"); m.use_nodes = True; t = m.node_tree; t.nodes.clear(); e = t.nodes.new("ShaderNodeOutputMaterial"); f = t.nodes.new("ShaderNodeBsdfDiffuse"); f.inputs[0].default_value = (.24, .19, .15, 1); t.links.new(f.outputs[0], e.inputs[0]); me.materials.append(m); o = bpy.data.objects.new("books", me); sc.collection.objects.link(o)
     for i, l in enumerate(d["lights"]):
@@ -60,7 +60,7 @@ def light(mom, spp):
     bpy.context.view_layer.objects.active = objs[0]; b = sc.render.bake; b.use_pass_direct = b.use_pass_indirect = True; b.use_pass_color = False; b.margin = 2; b.margin_type = "EXTEND"; b.use_clear = True
     def run(f, n): bpy.ops.object.bake(type="DIFFUSE", pass_filter=f, margin=2, use_clear=True); a = np.empty(N * N * 4, "f4"); img.pixels.foreach_get(a); np.save(TMP / n, a.reshape(N, N, 4)[:, :, :3])
     (TMP / f"{mom}-bounce.npy").unlink(missing_ok=True)
-    if d.get("sun"): run({"DIRECT"}, f"{mom}.npy"); run({"INDIRECT"}, f"{mom}-bounce.npy")  # bounced light is soft, so it can be smoothed far harder than the spots
+    if d.get("cast"): run({"DIRECT"}, f"{mom}.npy"); run({"INDIRECT"}, f"{mom}-bounce.npy")  # bounced light is soft, so it can be smoothed far harder than the spots
     else: run({"DIRECT", "INDIRECT"}, f"{mom}.npy")
     finish(mom)
 def finish(mom):
@@ -80,7 +80,7 @@ def finish(mom):
             s = t / n
         o = np.clip(2 ** s - .0015, 0, None)
         if B is not None:
-            c = B[y:y+H, x:x+W]; c = np.minimum(c, f(c, 4) * 3 + .001); q = min(7, max(1, min(W, H) / 5)); s = np.log2(f(c, 1.5) + .002)
+            c = B[y:y+H, x:x+W]; c = np.minimum(c, f(c, 4) * 3 + .001); q = min(14, max(1, min(W, H) / 5)); s = np.log2(f(c, min(3.5, max(1.5, q / 2))) + .002)
             for st in (1, 3): 
                 g = s.mean(-1, keepdims=True); m0 = f(g, q); w = np.exp(-((g - m0) / 1.6) ** 2); s = f(s * w, q) / np.maximum(f(w, q), 1e-4)
             o = o + np.clip(2 ** s - .002, 0, None)
