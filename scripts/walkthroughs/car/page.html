@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Our Citroën C1</title>
-<meta name="description" content="Walk round it, sit in it, and take it for a spin on the strand.">
+<meta name="description" content="Walk round it, sit in it, and take it for a spin on the strand or the coast road.">
 <meta property="og:title" content="Our Citroën C1">
-<meta property="og:description" content="Walk round it, sit in it, and take it for a spin on the strand.">
+<meta property="og:description" content="Walk round it, sit in it, and take it for a spin on the strand or the coast road.">
 <meta property="og:image" content="https://christopherdillon.me/little-car/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!--HEAD-->
 <link rel="preload" as="image" href="sky.webp?v=/*SKY*/">
 <style>
+#speed.fast #mph{color:var(--org)}.two{display:flex;gap:8px}#bL,#bN{padding:0 11px;font-size:14px}
 #cred{margin:5px 0 0;font-size:11px;line-height:1.35;color:var(--soft)}#cred a{color:inherit;padding:4px 0}
 #speed{margin:0 0 4px auto;background:var(--navy);border-radius:6px;padding:8px 14px;font-size:14px;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}#mph{display:block;color:var(--ink);font-weight:600;font-size:30px;line-height:1}
 </style>
@@ -20,8 +21,8 @@
 <body>
 <canvas id="c" aria-label="3D model of our Blue Lagoon Citroën C1 on a beach"></canvas>
 <div id="top"><div id="ttl"><a id="all" href="/3d/">&larr; All models</a><h1>Our Citroën C1</h1><p id="where">Drag to look</p><p id="cred">Car body: <a href="https://skfb.ly/pQXJp">Citroen C1</a> by Nieve5677, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed</p></div>
-<div id="side"><div class="seg"><button id="bO" aria-pressed="true">Outside</button><button id="bI" aria-pressed="false">Inside</button><button id="bD" aria-pressed="false">Drive</button></div><button id="bL" aria-pressed="false">Lights</button><button id="bV" hidden>Driver's seat</button></div></div>
-<div id="bot"><div id="hud" hidden><div><div id="joy" aria-label="Drive"><div id="knob"></div></div></div><p id="speed"><span id="mph">0</span>mph</p></div></div>
+<div id="side"><div class="seg"><button id="bO" aria-pressed="true">Outside</button><button id="bI" aria-pressed="false">Inside</button><button id="bD" aria-pressed="false">Drive</button></div><div class="seg"><button id="bS" aria-pressed="true">Strand</button><button id="bR" aria-pressed="false">Road</button></div><div class="two"><button id="bL" aria-pressed="false">Lights</button><button id="bN" aria-pressed="false">Sound</button></div><button id="bV" hidden>Driver's seat</button></div></div>
+<div id="bot"><div id="hud" hidden><div><div id="joy" aria-label="Drive"><div id="knob"></div></div></div><p id="speed"><span id="mph">0</span>mph<br>gear <span id="gear">1</span></p></div></div>
 <div id="msg">Finding the keys</div>
 <!--VERS--><!--SCRIPTS--><script src="car.js?v=/*V*/"></script>
 </body>

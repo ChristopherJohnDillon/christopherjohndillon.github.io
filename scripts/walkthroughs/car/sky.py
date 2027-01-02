@@ -14,7 +14,7 @@ for x0, x1, top in ((140, 300, 184), (836, 1020, 186)):
     m[top:236, x0:x1] = 1
 wrap = lambda z, k: cv2.GaussianBlur(np.concatenate([z] * 3, 1), (0, 0), k)[:, w:2 * w]
 keep = (1 - cv2.dilate(m, np.ones((9, 9), "u1"))).astype("f4")[..., None]; keep[236:] = 0  # only clean sky goes into the patch
-g = wrap(L * np.repeat(keep, 3, 2), 30) / np.maximum(wrap(np.repeat(keep, 3, 2), 30), 1e-4); q = np.clip(wrap(np.repeat(m.astype("f4")[..., None], 3, 2), 8) * 1.6, 0, 1); L = L * (1 - q) + g * q
+g = wrap(L * np.repeat(keep, 3, 2), 30) / np.maximum(wrap(np.repeat(keep, 3, 2), 30), 1e-4); q = np.clip(wrap(np.repeat(cv2.dilate(m, np.ones((1, 61), "u1")).astype("f4")[..., None], 3, 2), 20) * 1.25, 0, 1); L = L * (1 - q) + g * q
 enc = lambda z: (np.clip((z + 8) / 16, 0, 1) * 255 + .5).astype("u1")
 k = np.median(L[:h//2]); L = L - k  # middle of the sky sits at 1
 i, j = np.unravel_index(np.argmax(cv2.GaussianBlur(a.mean(-1), (0, 0), 3)), (h, w)); print("sun row, col", i, j, "of", h, w, "peak", a.max())
